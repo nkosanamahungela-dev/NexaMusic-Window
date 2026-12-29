@@ -4,6 +4,8 @@ import nexamusic.desktopapp.generated.resources.Res
 import java.awt.EventQueue
 import java.awt.Window
 import java.awt.image.BufferedImage
+import java.awt.RenderingHints
+import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.nio.ByteBuffer
@@ -31,8 +33,22 @@ internal object DesktopWindowIcon {
     suspend fun renderAll(icon: DesktopAppIcon): List<BufferedImage> =
         renderedCache[icon] ?: withContext(Dispatchers.IO) {
             renderedCache[icon]?.let { return@withContext it }
-            val svg = runCatching { Res.readBytes(icon.svgPath) }.getOrNull() ?: return@withContext emptyList()
-            val images = WINDOW_SIZES.mapNotNull { size -> renderTraySvg(svg, size)?.toImage() }
+            val asset = runCatching { Res.readBytes(icon.assetPath) }.getOrNull() ?: return@withContext emptyList()
+            val source = runCatching { ImageIO.read(ByteArrayInputStream(asset)) }.getOrNull()
+                ?: return@withContext emptyList()
+            val images = WINDOW_SIZES.map { size ->
+                val output = BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB)
+                val graphics = output.createGraphics()
+                try {
+                    graphics.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC)
+                    graphics.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY)
+                    graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON)
+                    graphics.drawImage(source, 0, 0, size, size, null)
+                } finally {
+                    graphics.dispose()
+                }
+                output
+            }
             if (images.isNotEmpty()) {
                 // Keep at most one rendered icon ladder in memory.
                 if (renderedCache.size >= 1) renderedCache.clear()

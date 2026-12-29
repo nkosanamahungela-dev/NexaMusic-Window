@@ -1,48 +1,29 @@
 package com.nexamusic.desktop
 
 import nexamusic.desktopapp.generated.resources.Res
-import nexamusic.desktopapp.generated.resources.app_icon_dark
-import nexamusic.desktopapp.generated.resources.app_icon_default
-import nexamusic.desktopapp.generated.resources.app_icon_echo_dark
-import nexamusic.desktopapp.generated.resources.app_icon_glass_clear
-import nexamusic.desktopapp.generated.resources.app_icon_glass_clear_dark
-import nexamusic.desktopapp.generated.resources.app_icon_glass_dark
-import nexamusic.desktopapp.generated.resources.app_icon_glass_red
-import nexamusic.desktopapp.generated.resources.app_icon_light_source
-import nexamusic.desktopapp.generated.resources.app_icon_monochrome
-import nexamusic.desktopapp.generated.resources.app_icon_neon_cyan
-import nexamusic.desktopapp.generated.resources.app_icon_neon_default
-import nexamusic.desktopapp.generated.resources.app_icon_neon_silver
-import nexamusic.desktopapp.generated.resources.app_icon_neon_violet
+import nexamusic.desktopapp.generated.resources.app_icon
+import nexamusic.desktopapp.generated.resources.app_icon_mint_n
 import java.util.prefs.Preferences
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import org.jetbrains.compose.resources.DrawableResource
 
-/** Independent of the app theme: a light window can still use any app icon variant. */
+/** The two official NexaMusic desktop icon choices. */
 internal enum class DesktopAppIcon(
     val resource: DrawableResource,
-    val svgPath: String,
+    val assetPath: String,
     val labelKey: String,
     val defaultLabel: String,
 ) {
-    DARK(Res.drawable.app_icon_dark, "drawable/app_icon_dark.svg", "d_app_icon_dark", "Dark"),
-    LIGHT(Res.drawable.app_icon_light_source, "drawable/app_icon_light_source.svg", "d_app_icon_light", "Light"),
-    DEFAULT(Res.drawable.app_icon_default, "drawable/app_icon_default.svg", "d_app_icon_default", "Default"),
-    MONOCHROME(Res.drawable.app_icon_monochrome, "drawable/app_icon_monochrome.svg", "d_app_icon_monochrome", "Monochrome"),
-    GLASS_RED(Res.drawable.app_icon_glass_red, "drawable/app_icon_glass_red.svg", "d_app_icon_glass_red", "Glass Red"),
-    GLASS_DARK(Res.drawable.app_icon_glass_dark, "drawable/app_icon_glass_dark.svg", "d_app_icon_glass_dark", "Glass Dark"),
-    GLASS_CLEAR(Res.drawable.app_icon_glass_clear, "drawable/app_icon_glass_clear.svg", "d_app_icon_glass_clear", "Glass Clear"),
-    GLASS_CLEAR_DARK(Res.drawable.app_icon_glass_clear_dark, "drawable/app_icon_glass_clear_dark.svg", "d_app_icon_glass_clear_dark", "Glass Clear Dark"),
-    NEON_DEFAULT(Res.drawable.app_icon_neon_default, "drawable/app_icon_neon_default.svg", "d_app_icon_neon_default", "Neon Default"),
-    NEON_SILVER(Res.drawable.app_icon_neon_silver, "drawable/app_icon_neon_silver.svg", "d_app_icon_neon_silver", "Neon Silver"),
-    NEON_CYAN(Res.drawable.app_icon_neon_cyan, "drawable/app_icon_neon_cyan.svg", "d_app_icon_neon_cyan", "Neon Cyan"),
-    NEON_VIOLET(Res.drawable.app_icon_neon_violet, "drawable/app_icon_neon_violet.svg", "d_app_icon_neon_violet", "Neon Violet"),
-    ECHO_DARK(Res.drawable.app_icon_echo_dark, "drawable/app_icon_echo_dark.svg", "d_app_icon_echo_dark", "Echo Dark"),
-    ;
+    MUSIC_NOTE(Res.drawable.app_icon, "drawable/app_icon.png", "d_app_icon_music_note", "Music Note"),
+    MINT_N(Res.drawable.app_icon_mint_n, "drawable/app_icon_mint_n.png", "d_app_icon_mint_n", "Mint N");
 
     val slug: String
         get() = name.lowercase().replace('_', '-')
+
+    companion object {
+        val available: List<DesktopAppIcon> = entries.toList()
+    }
 }
 
 internal object DesktopAppIconSettings {
@@ -52,12 +33,13 @@ internal object DesktopAppIconSettings {
     val selected: StateFlow<DesktopAppIcon> = _selected
 
     fun select(icon: DesktopAppIcon) {
-        if (_selected.value == icon) return
+        if (icon !in DesktopAppIcon.available || _selected.value == icon) return
         persistence.saveString(KEY, icon.name)
         _selected.value = icon
     }
 
     internal fun read(preferences: Preferences): DesktopAppIcon =
-        DesktopAppIcon.entries.firstOrNull { it.name == DesktopPreferenceChunks.read(preferences, KEY) }
-            ?: DesktopAppIcon.DARK
+        DesktopAppIcon.available.firstOrNull {
+            it.name == DesktopPreferenceChunks.read(preferences, KEY)
+        } ?: DesktopAppIcon.MUSIC_NOTE
 }

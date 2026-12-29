@@ -39,7 +39,7 @@ internal fun DesktopAppIconPicker() {
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        DesktopAppIcon.entries.forEach { icon ->
+        DesktopAppIcon.available.forEach { icon ->
             val chosen = selected == icon
             val shape = RoundedCornerShape(16.dp)
             Column(
