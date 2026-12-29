@@ -29,9 +29,9 @@
 </div>
 
 > [!IMPORTANT]
-> NexaMusic Desktop Revived is an unofficial fork of the original NexaMusic desktop app. I maintain and release Revived independently. I don’t collaborate with the teams behind other NexaMusic forks and am not affiliated with them. The credits in this README acknowledge specific code or ideas used in Revived. You can find builds I publish for Revived on the GitHub Releases page.
+> NexaMusic Desktop is independently maintained and released from this repository. The credits below acknowledge upstream projects, contributors, and community work that helped make this project possible.
 
-> For Android version Download it Here [NexaMusic Android Connect](https://github.com/nkosanamahungela-dev/NexaMusic-Window/releases).
+> **Android:** Check the [NexaMusic releases](https://github.com/nkosanamahungela-dev/NexaMusic-Window/releases) for available builds.
 
 <div align="center">
 
@@ -100,8 +100,8 @@
 <div align="center">
 <h2 id="downloads">Download NexaMusic Desktop</h2>
 
-<a href="https://github.com/nkosanamahungela-dev/NexaMusic-Window" target="_blank" rel="noopener noreferrer"><img src="https://github.com/nkosanamahungela-dev/NexaMusic-Window" alt="Download NexaMusic Desktop for Windows and Linux" height="55"/></a>
-<a href="https://github.com/nkosanamahungela-dev/NexaMusic-Window" target="_blank" rel="noopener noreferrer"><img src="https://github.com/nkosanamahungela-dev/NexaMusic-Window" alt="Download NexaMusic Desktop Revived for Windows and Linux" height="55"/></a>
+[![Download for Windows](https://img.shields.io/badge/Download-Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/nkosanamahungela-dev/NexaMusic-Window/releases)
+[![Download for Linux](https://img.shields.io/badge/Download-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/nkosanamahungela-dev/NexaMusic-Window/releases)
 
 **Note:** For the Android APK, download it from [NexaMusic Android Connect](https://github.com/nkosanamahungela-dev/NexaMusic-Window/releases).
 
@@ -136,11 +136,11 @@ Linux:
 
 </div>
 
-**NexaMusic Desktop — Revived** is an independent, community-maintained continuation of the original NexaMusic desktop application, built upon the work of the open-source community.
+**NexaMusic Desktop** is an independent, community-maintained continuation of the original NexaMusic desktop application, built upon the work of the open-source community.
 
 ### Original Project
 
-Special thanks to **[@kushagrasinghx](https://github.com/kushagrasinghx)**, the original creator of [NexaMusic](https://github.com/kushagrasinghx), and all upstream contributors for building the foundation that made this project possible.
+Special thanks to **[@kushagrasinghx](https://github.com/kushagrasinghx)**, the original upstream creator, and all contributors for building the foundation that made this project possible.
 
 NexaMusic Desktop — Revived preserves the original project's core architecture while introducing desktop-focused improvements, the Visual Astra interface, and additional features for Windows and Linux.
 
@@ -148,8 +148,8 @@ NexaMusic Desktop — Revived preserves the original project's core architecture
 
 We would also like to recognize the following projects and their contributors:
 
-- **[NexaMusic](https://github.com/kushagrasinghx)** — The original open-source project providing the core playback engine, music integrations, and application architecture.
-- **[NexaMusic-PC-Continued](https://github.com/jackychan4891)** — Maintained by [@jackychan4891](https://github.com/jackychan4891) and its contributors. Portions of its Apple Music artist-motion implementation, including artwork metadata handling, HLS video selection, and playback improvements, have been adapted for Revived. See [PR #71](https://github.com/nkosanamahungela-dev/NexaMusic-Window).
+- **Original upstream project** — The open-source foundation providing the core playback engine, music integrations, and application architecture.
+- **Community desktop contributions** — Thanks to [@jackychan4891](https://github.com/jackychan4891) and contributors. Portions of the Apple Music artist-motion implementation, including artwork metadata handling, HLS video selection, and playback improvements, have been adapted for this project.
 - **The open-source community** — Everyone who contributes code, reports issues, tests builds, or helps improve the project.
 
 We sincerely appreciate the work and dedication of all developers whose contributions continue to make NexaMusic better.
@@ -160,9 +160,9 @@ We sincerely appreciate the work and dedication of all developers whose contribu
 <div align="center">
 
 <div align="left">
-NexaMusic Desktop — Revived is distributed under the **[GNU General Public License v3.0](https://github.com/nkosanamahungela-dev/NexaMusic-Window)**.
+NexaMusic Desktop — Revived is distributed under the **[GNU General Public License v3.0](https://github.com/nkosanamahungela-dev/NexaMusic-Window/blob/main/LICENSE)**.
 
-This project builds upon GPL-licensed source code from the original NexaMusic repository and compatible community forks. Original copyright notices and applicable license terms remain in effect.
+This project builds upon GPL-licensed source code from the upstream repository and compatible community contributions. Original copyright notices and applicable license terms remain in effect.
 
 You are free to use, study, modify, and redistribute the GPL-covered source code under the terms of the license. Distributed modifications must comply with the applicable GPL requirements.
 
