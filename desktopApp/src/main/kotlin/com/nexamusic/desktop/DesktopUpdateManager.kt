@@ -16,13 +16,35 @@ internal data class DesktopUpdateState(
     val file: Path? = null, val hash: String? = null, val error: String? = null,
 )
 
+private fun nexamusicUpdateDirectory(): Path {
+    val home = Path.of(System.getProperty("user.home"))
+    val current = home.resolve(".cache").resolve("nexamusic").resolve("updates")
+    val legacy = home.resolve(".cache").resolve("bitchord").resolve("updates")
+    if (Files.isDirectory(legacy, NOFOLLOW_LINKS) && !Files.isSymbolicLink(legacy)) {
+        runCatching {
+            Files.createDirectories(current)
+            Files.list(legacy).use { entries ->
+                entries.forEach { old ->
+                    if (Files.isSymbolicLink(old)) return@forEach
+                    val target = current.resolve(old.fileName)
+                    if (Files.exists(target, NOFOLLOW_LINKS)) Files.deleteIfExists(old)
+                    else Files.move(old, target)
+                }
+            }
+            Files.deleteIfExists(legacy)
+            runCatching { Files.deleteIfExists(legacy.parent) }
+        }
+    }
+    return current
+}
+
 internal class DesktopUpdateService(
     val installation: UpdateInstallation,
     private val discover: suspend (DesktopUpdateChecker.Channel, UpdateInstallation) -> DesktopUpdateChecker.Release? = DesktopUpdateChecker::discover,
     private val downloader: DesktopUpdateDownloader = DesktopUpdateDownloader(),
     private val persistence: DesktopPersistence = DesktopPersistence(),
     private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
-    private val directory: Path = Path.of(System.getProperty("user.home"), ".cache", "bitchord", "updates"),
+    private val directory: Path = nexamusicUpdateDirectory(),
     private val prepare: (UpdateInstallation, Path, String, String) -> DesktopPreparedUpdate = DesktopUpdateInstaller::prepare,
 ) {
     val canAutoInstall = DesktopUpdateInstaller.canInstall(installation)

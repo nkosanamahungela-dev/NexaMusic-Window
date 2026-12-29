@@ -41,7 +41,7 @@ cleanup() {
     # Remove only this operation's unchanged staging copy on abort/failure.
     # Never glob downloads, backups, or another installation's files.
     if [ "$owns_lock" -eq 1 ] && [ -n "$staged_identity" ]; then
-        case "$(basename -- "$staged")" in .bitchord-update-*.AppImage)
+        case "$(basename -- "$staged")" in .nexamusic-update-*.AppImage)
             if regular "$staged" && [ "$(stat -c '%u:%d:%i' -- "$staged" 2>/dev/null || :)" = "$staged_identity" ]; then
                 rm -- "$staged" || log 'staged-cleanup-deferred'
             fi ;;
@@ -154,7 +154,7 @@ recover() {
     if [ "$installed" -eq 1 ]; then
         regular "$backup" && [ "$(checksum "$backup")" = "$original_hash" ] || finish 'recovery-failed-invalid-backup; manual recovery required' 1
         regular "$current" && [ "$(checksum "$current")" = "$expected" ] || finish 'recovery-refused-current-changed; preserving backup' 1
-        restore=$(mktemp "$(dirname -- "$current")/.bitchord-rollback-XXXXXXXX") || finish 'recovery-failed-staging; preserving backup' 1
+        restore=$(mktemp "$(dirname -- "$current")/.nexamusic-rollback-XXXXXXXX") || finish 'recovery-failed-staging; preserving backup' 1
         if ! cp -p -- "$backup" "$restore" || [ "$(checksum "$restore")" != "$original_hash" ]; then
             rm -f -- "$restore"
             finish 'recovery-failed-copy; preserving backup' 1

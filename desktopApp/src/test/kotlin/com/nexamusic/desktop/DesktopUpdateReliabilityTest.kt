@@ -299,7 +299,7 @@ class DesktopUpdateReliabilityTest {
         } finally { operation.toFile().deleteRecursively() }
     }
     @Test fun windowsPortableInPlaceUpdateRequiresMarkerLauncherAndCfg() {
-        val base = Files.createTempDirectory("bitchord-portable-guard")
+        val base = Files.createTempDirectory("nexamusic-portable-guard")
         val root = Files.createDirectory(base.resolve("NexaMusic"))
         try {
             val launcher = Files.writeString(root.resolve("NexaMusic.exe"), "fixture")
@@ -318,7 +318,7 @@ class DesktopUpdateReliabilityTest {
     }
 
     @Test fun windowsPortableUpdateRequiresZipHeaderNotExeOrText() {
-        val root = Files.createTempDirectory("bitchord-zip-header")
+        val root = Files.createTempDirectory("nexamusic-zip-header")
         try {
             val good = Files.write(root.resolve("package.zip"), byteArrayOf(0x50, 0x4b, 0x03, 0x04, 0, 0))
             val bad = Files.write(root.resolve("other.zip"), byteArrayOf(0x4d, 0x5a, 0, 0))
@@ -328,12 +328,12 @@ class DesktopUpdateReliabilityTest {
     }
 
     @Test fun windowsUpdaterRejectsCaseInsensitiveInstallRootAndAcceptsSibling() {
-        val base = Files.createTempDirectory("bitchord-install-location")
+        val base = Files.createTempDirectory("nexamusic-install-location")
         try {
             val local = base.resolve("Local")
             Files.createDirectories(local)
-            assertFailsWith<IllegalArgumentException> { DesktopUpdateDiagnostics.ensureOutsideWindowsInstall(local.resolve("bitchord/updater"), local) }
-            assertFailsWith<IllegalArgumentException> { DesktopUpdateDiagnostics.ensureOutsideWindowsInstall(local.resolve("BITCHORD"), local) }
+            assertFailsWith<IllegalArgumentException> { DesktopUpdateDiagnostics.ensureOutsideWindowsInstall(local.resolve("nexamusic/updater"), local) }
+            assertFailsWith<IllegalArgumentException> { DesktopUpdateDiagnostics.ensureOutsideWindowsInstall(local.resolve("NEXAMUSIC"), local) }
             DesktopUpdateDiagnostics.ensureOutsideWindowsInstall(local.resolve("NexaMusicUpdater/operations"), local)
         } finally { base.toFile().deleteRecursively() }
     }
@@ -347,8 +347,8 @@ class DesktopUpdateReliabilityTest {
         val base = Files.createTempDirectory("updater-locations")
         try {
             val state = base.resolve("state"); val home = base.resolve("home"); val local = base.resolve("local")
-            assertEquals(state.resolve("bitchord/updater"), DesktopUpdateDiagnostics.directory(mapOf("XDG_STATE_HOME" to state.toString()), home.toString(), false))
-            assertEquals(home.resolve(".local/state/bitchord/updater"), DesktopUpdateDiagnostics.directory(mapOf("XDG_STATE_HOME" to "relative"), home.toString(), false))
+            assertEquals(state.resolve("nexamusic/updater"), DesktopUpdateDiagnostics.directory(mapOf("XDG_STATE_HOME" to state.toString()), home.toString(), false))
+            assertEquals(home.resolve(".local/state/nexamusic/updater"), DesktopUpdateDiagnostics.directory(mapOf("XDG_STATE_HOME" to "relative"), home.toString(), false))
             assertEquals(local.resolve("NexaMusicUpdater/operations"), DesktopUpdateDiagnostics.directory(mapOf("LOCALAPPDATA" to local.toString()), home.toString(), true))
         } finally { base.toFile().deleteRecursively() }
     }

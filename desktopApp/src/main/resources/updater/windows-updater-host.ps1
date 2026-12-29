@@ -271,7 +271,7 @@ try {
         $cfg = Join-Path $appRoot 'app/NexaMusic.cfg'
         Assert-Regular $cfg
         if ((Get-Item -LiteralPath $cfg).Length -gt 1048576) { throw 'Invalid launcher config size' }
-        $versions = @([IO.File]::ReadAllLines($cfg) | Where-Object { $_ -match '^java-options=-Dbitchord\.version=' } | ForEach-Object { $_.Substring('java-options=-Dnexamusic.version='.Length).Trim() })
+        $versions = @([IO.File]::ReadAllLines($cfg) | Where-Object { $_ -match '^java-options=-Dnexamusic\.version=' } | ForEach-Object { $_.Substring('java-options=-Dnexamusic.version='.Length).Trim() })
         if ($versions.Count -ne 1 -or $versions[0] -cne [string]$requestData.version) { throw 'Target version is not installed at the original path; refusing to relaunch an old or unrelated app' }
         $launchGuard = [IO.File]::Open((Join-Path $operation 'launch.requested'), [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::Read)
         $launchGuard.Dispose()

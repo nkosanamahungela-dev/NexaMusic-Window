@@ -14,7 +14,7 @@ internal object DesktopUpdateDiagnostics {
         val configured = environment[if (windows) "LOCALAPPDATA" else "XDG_STATE_HOME"]
             ?.takeIf { it.isNotBlank() }?.let { runCatching { Path.of(it) }.getOrNull() }?.takeIf { it.isAbsolute }
         return (configured ?: if (windows) Path.of(home, "AppData", "Local") else Path.of(home, ".local", "state"))
-            .let { base -> if (windows) base.resolve("NexaMusicUpdater").resolve("operations") else base.resolve("bitchord").resolve("updater") }
+            .let { base -> if (windows) base.resolve("NexaMusicUpdater").resolve("operations") else base.resolve("nexamusic").resolve("updater") }
     }
 
     /** A case-insensitive MSI installation root must never contain a live updater log. */
@@ -56,7 +56,31 @@ internal object DesktopUpdateDiagnostics {
         }
     }
 
+    private fun migrateLegacyDirectory(root: Path) {
+        if (DesktopPlatform.isWindows) return
+        val stateRoot = root.parent?.parent ?: return
+        val legacy = stateRoot.resolve("bitchord").resolve("updater")
+        if (!Files.isDirectory(legacy, NOFOLLOW_LINKS) || Files.isSymbolicLink(legacy)) return
+        runCatching {
+            Files.createDirectories(root)
+            Files.list(legacy).use { entries ->
+                entries.forEach { old ->
+                    if (Files.isSymbolicLink(old)) return@forEach
+                    val target = root.resolve(old.fileName)
+                    if (Files.isDirectory(old, NOFOLLOW_LINKS)) {
+                        if (!active(old) && !Files.exists(target, NOFOLLOW_LINKS)) Files.move(old, target)
+                    } else if (Files.isRegularFile(old, NOFOLLOW_LINKS) && !Files.exists(target, NOFOLLOW_LINKS)) {
+                        Files.move(old, target)
+                    }
+                }
+            }
+            Files.deleteIfExists(legacy)
+            runCatching { Files.deleteIfExists(legacy.parent) }
+        }
+    }
+
     fun createOperation(root: Path = directory()): Path {
+        migrateLegacyDirectory(root)
         if (DesktopPlatform.isWindows) {
             val local = System.getenv("LOCALAPPDATA")?.let { runCatching { Path.of(it) }.getOrNull() }
                 ?.takeIf { it.isAbsolute } ?: Path.of(System.getProperty("user.home"), "AppData", "Local")

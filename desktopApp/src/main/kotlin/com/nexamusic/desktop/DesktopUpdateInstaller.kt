@@ -94,7 +94,7 @@ internal object DesktopUpdateInstaller {
             val available = Files.getFileStore(current.parent).usableSpace
             require(available > 2 * Files.size(current) + Files.size(file) + 32L * 1024 * 1024) { "Not enough free space to stage the AppImage and retain a rollback backup." }
             val originalHash = DesktopUpdateDownloader.sha256(current)
-            val staged = Files.createTempFile(current.parent, ".bitchord-update-", ".AppImage")
+            val staged = Files.createTempFile(current.parent, ".nexamusic-update-", ".AppImage")
             temporary.add(staged)
             Files.copy(file, staged, REPLACE_EXISTING)
             val permissions = Files.getPosixFilePermissions(current) - setOf(PosixFilePermission.GROUP_WRITE, PosixFilePermission.OTHERS_WRITE) +
