@@ -40,8 +40,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import nexamusic.desktopapp.generated.resources.Res
-import nexamusic.desktopapp.generated.resources.nexamusic_logo_original
-import nexamusic.desktopapp.generated.resources.logo
+import nexamusic.desktopapp.generated.resources.app_icon
 import org.jetbrains.compose.resources.painterResource
 import com.nexamusic.desktop.DesktopSettingsPage.*
 import com.nexamusic.music.data.settings.AutomixPerformanceMode
@@ -1520,7 +1519,7 @@ private fun DesktopAboutHeaderCard(onLicenses: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) {
             Image(
-                painter = painterResource(if (DesktopTheme.isLight) Res.drawable.logo else Res.drawable.nexamusic_logo_original),
+                painter = painterResource(Res.drawable.app_icon),
                 contentDescription = "NexaMusic",
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.size(width = 56.dp, height = 38.dp),

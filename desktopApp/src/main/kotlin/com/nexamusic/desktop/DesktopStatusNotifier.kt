@@ -20,6 +20,10 @@ import com.nexamusic.desktop.tray.DBusMenu
 import org.freedesktop.dbus.interfaces.Properties
 import org.freedesktop.dbus.types.UInt32
 import org.freedesktop.dbus.types.Variant
+import java.awt.RenderingHints
+import java.awt.image.BufferedImage
+import java.io.ByteArrayInputStream
+import javax.imageio.ImageIO
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
@@ -75,15 +79,38 @@ internal class DesktopStatusNotifierController(
     private var iconPixmaps: List<TrayPixmap> = emptyList()
 
     /** Hands the tray the application's own artwork. */
-    fun setIcon(svg: ByteArray) {
+    fun setIcon(png: ByteArray) {
+        val source = runCatching { ImageIO.read(ByteArrayInputStream(png)) }.getOrNull() ?: return
+        fun render(size: Int): BufferedImage {
+            val image = BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB)
+            val graphics = image.createGraphics()
+            try {
+                graphics.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC)
+                graphics.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY)
+                graphics.drawImage(source, 0, 0, size, size, null)
+            } finally {
+                graphics.dispose()
+            }
+            return image
+        }
         if (!isLinuxSession()) {
-            // AWT wants one image at the size the tray asks for, not a ladder of pixmaps for a
-            // shell to choose from.
-            DesktopAwtTray.setIcon(renderTraySvg(svg, AWT_ICON_SIZE)?.toImage())
+            // AWT wants one decoded image at the size the tray asks for.
+            DesktopAwtTray.setIcon(render(AWT_ICON_SIZE))
             return
         }
-        val rendered = ICON_SIZES.mapNotNull { size -> renderTraySvg(svg, size) }
-        if (rendered.isEmpty()) return
+        val rendered = ICON_SIZES.map { size ->
+            val image = render(size)
+            val bytes = ByteArray(size * size * 4)
+            for (y in 0 until size) for (x in 0 until size) {
+                val pixel = image.getRGB(x, y)
+                val offset = (y * size + x) * 4
+                bytes[offset] = (pixel ushr 24).toByte()
+                bytes[offset + 1] = (pixel ushr 16).toByte()
+                bytes[offset + 2] = (pixel ushr 8).toByte()
+                bytes[offset + 3] = pixel.toByte()
+            }
+            TrayPixmap(size, size, bytes)
+        }
         synchronized(lock) { iconPixmaps = rendered }
         publishProperties(iconChanged = true)
     }

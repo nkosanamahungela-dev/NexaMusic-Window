@@ -57,8 +57,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import nexamusic.desktopapp.generated.resources.Res
-import nexamusic.desktopapp.generated.resources.nexamusic_logo_original
-import nexamusic.desktopapp.generated.resources.logo
+import nexamusic.desktopapp.generated.resources.app_icon
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -140,9 +139,7 @@ internal fun DesktopWelcomeScreen(
             Image(
                 // The new dark app icon keeps the white mark visible on light surfaces.
                 // Dark mode keeps the original white waveform used by the approved prototype.
-                painter = painterResource(
-                    if (DesktopTheme.isLight) Res.drawable.logo else Res.drawable.nexamusic_logo_original
-                ),
+                painter = painterResource(Res.drawable.app_icon),
                 contentDescription = "NexaMusic",
                 contentScale = ContentScale.Fit,
                 modifier = Modifier

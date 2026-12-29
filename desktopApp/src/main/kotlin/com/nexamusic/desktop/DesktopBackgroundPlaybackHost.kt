@@ -50,7 +50,7 @@ internal fun DesktopBackgroundPlaybackHost(
     LaunchedEffect(tray, icon, trayEnabled) {
         if (!trayEnabled) return@LaunchedEffect
         withContext(Dispatchers.IO) {
-            runCatching { Res.readBytes(icon.svgPath) }.onSuccess(tray::setIcon)
+            runCatching { Res.readBytes(icon.assetPath) }.onSuccess(tray::setIcon)
         }
     }
 
