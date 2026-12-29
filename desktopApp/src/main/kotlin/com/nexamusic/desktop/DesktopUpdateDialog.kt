@@ -17,8 +17,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.painterResource
 import nexamusic.desktopapp.generated.resources.Res
-import nexamusic.desktopapp.generated.resources.logo
-import nexamusic.desktopapp.generated.resources.nexamusic_logo_original
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -76,7 +74,7 @@ internal fun DesktopUpdateDialog(service: DesktopUpdateService, onExit: suspend 
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Image(
-                painter = painterResource(if (DesktopTheme.isLight) Res.drawable.logo else Res.drawable.nexamusic_logo_original),
+                painter = painterResource(Res.drawable.app_icon),
                 contentDescription = "NexaMusic",
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.size(width = 64.dp, height = 42.dp),

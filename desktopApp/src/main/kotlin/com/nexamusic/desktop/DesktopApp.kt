@@ -321,10 +321,7 @@ import nexamusic.desktopapp.generated.resources.artist_hero_more
 import nexamusic.desktopapp.generated.resources.artist_hero_play
 import nexamusic.desktopapp.generated.resources.artist_hero_star_filled
 import nexamusic.desktopapp.generated.resources.artist_hero_star_outline
-import nexamusic.desktopapp.generated.resources.logo
-import nexamusic.desktopapp.generated.resources.nexamusic_logo_original
 import nexamusic.desktopapp.generated.resources.nexamusic_no_music
-import nexamusic.desktopapp.generated.resources.nexamusic_wordmark
 import nexamusic.desktopapp.generated.resources.player_transport_next
 import nexamusic.desktopapp.generated.resources.player_transport_pause
 import nexamusic.desktopapp.generated.resources.player_transport_play
@@ -8154,11 +8151,10 @@ private fun DesktopSidebar(
                         onClick = onToggleCollapse,
                         modifier = Modifier.registerTitleBarInteractive("sidebar_toggle_collapsed"),
                     ) {
-                        Box(Modifier.width(28.dp).height(18.dp)) {
+                        Box(Modifier.size(24.dp)) {
                             Image(
-                                painter = painterResource(Res.drawable.nexamusic_logo_original),
+                                painter = painterResource(Res.drawable.app_icon),
                                 contentDescription = "Expand sidebar",
-                                colorFilter = ColorFilter.tint(DesktopForeground),
                                 modifier = Modifier.fillMaxSize(),
                             )
                             if (onSantaCapTap != null) {
@@ -8242,11 +8238,10 @@ private fun DesktopSidebar(
                             ),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Box(Modifier.width(24.dp).height(15.dp)) {
+                        Box(Modifier.size(24.dp)) {
                             Image(
-                                painter = painterResource(Res.drawable.nexamusic_logo_original),
+                                painter = painterResource(Res.drawable.app_icon),
                                 contentDescription = null,
-                                colorFilter = ColorFilter.tint(DesktopForeground),
                                 modifier = Modifier.fillMaxSize(),
                             )
                             if (triggerSantaCap != null) {
@@ -8264,18 +8259,12 @@ private fun DesktopSidebar(
                                 )
                             }
                         }
-                        // Keep the compact, proportional wordmark clear at 80% through 125%
-                        // UI zoom. The SVG also has breathing room around its glyph outlines.
                         Spacer(Modifier.width(8.dp))
-                        Image(
-                            painter = painterResource(Res.drawable.nexamusic_wordmark),
-                            contentDescription = "NexaMusic",
-                            modifier = Modifier
-                                .width(74.dp * wordmarkScaleCompensation)
-                                .height(15.dp * wordmarkScaleCompensation),
-                            alignment = Alignment.CenterStart,
-                            contentScale = ContentScale.Fit,
-                            colorFilter = ColorFilter.tint(DesktopForeground),
+                        Text(
+                            text = "NexaMusic",
+                            color = DesktopForeground,
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.graphicsLayer { scaleX = wordmarkScaleCompensation; scaleY = wordmarkScaleCompensation },
                         )
                     }
                     Spacer(Modifier.weight(1f))
