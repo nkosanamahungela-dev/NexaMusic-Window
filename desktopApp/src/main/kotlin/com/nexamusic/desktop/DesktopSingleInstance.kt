@@ -35,7 +35,40 @@ internal object DesktopSingleInstance {
     @Volatile private var listenerThread: Thread? = null
 
     private fun stateDir(): Path =
-        Path.of(System.getProperty("user.home", "."), ".bitchord")
+        Path.of(System.getProperty("user.home", "."), ".nexamusic")
+
+    private fun migrateLegacyStateDir(target: Path) {
+        val legacy = Path.of(System.getProperty("user.home", "."), ".bitchord")
+        if (!Files.isDirectory(legacy)) return
+
+        // Preserve the lock file inode and port file if an older build is still running.
+        val legacyLockPath = legacy.resolve(LOCK_FILE_NAME)
+        if (Files.exists(legacyLockPath)) {
+            val channel = runCatching {
+                FileChannel.open(legacyLockPath, StandardOpenOption.CREATE, StandardOpenOption.WRITE)
+            }.getOrNull()
+            if (channel != null) {
+                val lock = runCatching { channel.tryLock() }.getOrNull()
+                if (lock == null) {
+                    runCatching { channel.close() }
+                    notifyExisting(legacy.resolve(PORT_FILE_NAME))
+                    throw IllegalStateException("An older NexaMusic instance is already running")
+                }
+                runCatching { lock.release() }
+                runCatching { channel.close() }
+            }
+        }
+
+        Files.createDirectories(target)
+        Files.list(legacy).use { stream ->
+            stream.forEach { source ->
+                val destination = target.resolve(source.fileName)
+                if (Files.exists(destination)) Files.deleteIfExists(source)
+                else Files.move(source, destination)
+            }
+        }
+        Files.deleteIfExists(legacy)
+    }
 
     /**
      * Attempts to claim the single-instance lock.
@@ -46,6 +79,13 @@ internal object DesktopSingleInstance {
         dir: Path = stateDir(),
         onActivate: () -> Unit = { DesktopWindowVisibility.raise() },
     ): Boolean {
+        if (dir == stateDir()) {
+            try {
+                migrateLegacyStateDir(dir)
+            } catch (_: IllegalStateException) {
+                return false
+            }
+        }
         val lockPath = dir.resolve(LOCK_FILE_NAME)
         val portPath = dir.resolve(PORT_FILE_NAME)
         return runCatching {
