@@ -309,7 +309,7 @@ internal object DesktopSettingsReset {
                         }
                     }
                 }
-            }, "bitchord-relaunch-output").apply { isDaemon = true; start() }
+            }, "nexamusic-relaunch-output").apply { isDaemon = true; start() }
             if (!process.waitFor(STARTUP_GRACE_MS, TimeUnit.MILLISECONDS)) {
                 drain.join(100)
                 DesktopTrackLog.log("relaunch: fresh process is running; exiting old instance")

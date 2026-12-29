@@ -11,7 +11,7 @@ import org.junit.Test
 
 class DesktopWelcomeOnboardingTest {
     private fun withPreferences(block: (Preferences) -> Unit) {
-        val prefs = Preferences.userRoot().node("bitchord-welcome-test-" + UUID.randomUUID())
+        val prefs = Preferences.userRoot().node("nexamusic-welcome-test-" + UUID.randomUUID())
         try {
             block(prefs)
         } finally {
@@ -49,7 +49,7 @@ class DesktopWelcomeOnboardingTest {
         }
 
     @Test fun `reinstalled or updated launcher at the same path gets a new welcome`() {
-        val executable = Files.createTempFile("bitchord-test-launcher-", ".exe")
+        val executable = Files.createTempFile("nexamusic-test-launcher-", ".exe")
         try {
             Files.writeString(executable, "older copy")
             val before = DesktopWelcomeOnboarding.fileIdentity(executable)
@@ -69,7 +69,7 @@ class DesktopWelcomeOnboardingTest {
 
     @Test fun `AppImage mount changes do not repeat welcome for the same file`() =
         withPreferences { prefs ->
-            val appImage = Files.createTempFile("bitchord-appimage-", ".AppImage")
+            val appImage = Files.createTempFile("nexamusic-appimage-", ".AppImage")
             try {
                 Files.writeString(appImage, "portable image")
                 val firstIdentity = DesktopWelcomeOnboarding.installationIdentity(
@@ -96,7 +96,7 @@ class DesktopWelcomeOnboardingTest {
 
     @Test fun `AppImage upgrade is recognized but unrelated account data survives`() =
         withPreferences { prefs ->
-            val appImage = Files.createTempFile("bitchord-appimage-update-", ".AppImage")
+            val appImage = Files.createTempFile("nexamusic-appimage-update-", ".AppImage")
             try {
                 Files.writeString(appImage, "old image")
                 val identityBefore = DesktopWelcomeOnboarding.installationIdentity(
@@ -117,7 +117,7 @@ class DesktopWelcomeOnboardingTest {
         }
 
     @Test fun `regular installed launcher ignores temporary AppImage metadata when absent`() {
-        val executable = Files.createTempFile("bitchord-jpackage-", ".exe")
+        val executable = Files.createTempFile("nexamusic-jpackage-", ".exe")
         try {
             val identity = DesktopWelcomeOnboarding.installationIdentity(
                 null, executable.toString(), "/tmp/unrelated/NexaMusic", "/opt/jdk"

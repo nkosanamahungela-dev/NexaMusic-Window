@@ -19,7 +19,6 @@ import java.util.prefs.Preferences
 internal object DesktopWelcomeOnboarding {
     internal data class Launch(val showWelcome: Boolean, val markerKey: String)
 
-    private const val PREFERENCES_NODE = "com.music.bitchord.desktop"
     private const val MARKER_PREFIX = "first_run_install_v2_"
     private const val FORCE_WELCOME_ENV = "NEXAMUSIC_SHOW_WELCOME"
 
@@ -27,7 +26,7 @@ internal object DesktopWelcomeOnboarding {
     fun inspectStartup(): Launch {
         val identity = installationIdentity()
         val forced = forceRequested(System.getenv(FORCE_WELCOME_ENV))
-        val preferences = Preferences.userRoot().node(PREFERENCES_NODE)
+        val preferences = DesktopPersistence().preferences
         return inspect(preferences, identity, forced)
     }
 

@@ -218,7 +218,7 @@ internal class DesktopStatusNotifierController(
 
     private fun itemProperties(): Map<String, Variant<*>> = mapOf(
         "Category" to Variant("ApplicationStatus"),
-        "Id" to Variant("bitchord"),
+        "Id" to Variant("nexamusic"),
         "Title" to Variant("NexaMusic"),
         "Status" to Variant("Active"),
         // The logo itself when it has been rendered, and a themed name as the fallback for a host

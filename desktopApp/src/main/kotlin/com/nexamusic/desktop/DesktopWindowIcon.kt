@@ -92,7 +92,11 @@ internal object DesktopWindowIcon {
         directory: File = defaultIconStorageDir(),
     ): File? = runCatching {
         directory.mkdirs()
-        val target = File(directory, "bitchord-${icon.slug}.ico")
+        val legacyTarget = File(directory, "bitchord-${icon.slug}.ico")
+        val target = File(directory, "NexaMusic-${icon.slug}.ico")
+        if (!target.exists() && legacyTarget.isFile) {
+            runCatching { Files.move(legacyTarget.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING) }
+        }
         val bytes = encodeMultiSizeIco(images)
         if (bytes.isEmpty()) return@runCatching null
         if (!target.isFile || target.length() != bytes.size.toLong() || !target.readBytes().contentEquals(bytes)) {
@@ -163,7 +167,7 @@ internal object DesktopWindowIcon {
 
     private fun defaultIconStorageDir(): File {
         val appData = System.getenv("LOCALAPPDATA")?.takeIf { it.isNotBlank() }
-        val base = if (appData != null) File(appData, "NexaMusic") else File(System.getProperty("user.home"), ".bitchord")
+        val base = if (appData != null) File(appData, "NexaMusic") else File(System.getProperty("user.home"), ".nexamusic")
         return File(base, "icons")
     }
 }
