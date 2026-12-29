@@ -58,7 +58,7 @@
     <string name="d_paste_the_cookie_header_for_music_youtube_com">Вставьте заголовок Cookie для music.youtube.com.</string>
     <string name="d_playback_speed">Скорость воспроизведения</string>
     <string name="d_playlists_on_this_computer">Плейлисты на этом компьютере</string>
-    <string name="d_quit_bitchord">Выйти из NexaMusic</string>
+    <string name="d_quit_nexamusic">Выйти из NexaMusic</string>
     <string name="d_recently_played_on_this_computer">Недавно прослушано на этом компьютере</string>
     <string name="d_recents">Недавние</string>
     <string name="d_remove_from_playlist">Удалить из плейлиста</string>

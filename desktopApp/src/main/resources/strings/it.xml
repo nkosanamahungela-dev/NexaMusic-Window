@@ -117,10 +117,10 @@
     <string name="dolby_atmos_open_failed">Impossibile aprire le impostazioni Dolby Atmos</string>
     <string name="update_available">Aggiornamento disponibile: v%1$s</string>
     <string name="software_update">Aggiornamento software</string>
-    <string name="update_available_body">bitchord %1$s è disponibile per il download.</string>
-    <string name="update_downloading_body">Download di bitchord %1$s in corso…</string>
-    <string name="update_ready_body">bitchord %1$s è pronto da installare.</string>
-    <string name="update_failed_body">Impossibile scaricare bitchord %1$s.</string>
+    <string name="update_available_body">NexaMusic %1$s è disponibile per il download.</string>
+    <string name="update_downloading_body">Download di NexaMusic %1$s in corso…</string>
+    <string name="update_ready_body">NexaMusic %1$s è pronto da installare.</string>
+    <string name="update_failed_body">Impossibile scaricare NexaMusic %1$s.</string>
     <string name="download_now">Scarica ora</string>
     <string name="install_now">Installa ora</string>
     <string name="later">Più tardi</string>
@@ -152,7 +152,7 @@
     <string name="widget_previous">Precedente</string>
     <string name="widget_artwork">Copertina album</string>
     <string name="widget_nothing_played">Nulla ancora riprodotto</string>
-    <string name="widget_open_bitchord">Apri NexaMusic</string>
+    <string name="widget_open_nexamusic">Apri NexaMusic</string>
     <string name="widget_preview_title">Titolo brano</string>
     <string name="widget_preview_artist">Artista</string>
     <string name="download_quality">Qualità download</string>
@@ -661,7 +661,7 @@
     </plurals>
     <string name="no_local_albums">Niente qui appartiene ancora a un album o playlist. Scarica un album o una playlist completa e apparirà qui.</string>
     <string name="play_your_replay">Riproduci il tuo Replay</string>
-    <string name="counted_on_device_with_bitchord">Conteggiato su questo dispositivo con NexaMusic</string>
+    <string name="counted_on_device_with_nexamusic">Conteggiato su questo dispositivo con NexaMusic</string>
     <string name="this_month">Questo mese</string>
     <string name="this_year">Quest\'anno</string>
     <string name="all_time">Sempre</string>

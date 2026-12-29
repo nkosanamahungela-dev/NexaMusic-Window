@@ -42,7 +42,7 @@ internal enum class DesktopSettingsPage(private val key: String, private val fal
     DRIVE_DEVICES("drive_devices_title", "Devices"),
     LANGUAGE("language", "Language"),
     MISCELLANEOUS("miscellaneous", "Miscellaneous"),
-    APP_UPDATES("d_about_bitchord", "About NexaMusic"),
+    APP_UPDATES("d_about_nexamusic", "About NexaMusic"),
     FONT("font", "Font"),
     DOWNLOAD_QUALITY("download_quality", "Download quality"),
     AUTOMIX_PERFORMANCE("automix_performance", "Automix performance"),
