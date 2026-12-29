@@ -5,7 +5,7 @@ import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 /** What the launcher and settings footer display when no build version is supplied. */
-val defaultAppVersion = "1.8-beta1"
+val defaultAppVersion = "0.1.0"
 
 /** The app may use a descriptive test label; native installers still need a numeric version. */
 val appVersion: String = providers.gradleProperty("nexamusic.version").orNull
