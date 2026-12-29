@@ -163,17 +163,6 @@ Third-party libraries, fonts, artwork, and other assets may be subject to their 
 <div align="left">
 
 <div align="center">
-<h2 id="features">Star History</h2>
-
-<a href="https://www.star-history.com/?repos=nkosanamahungela-dev%2FNexaMusic-Window&type=timeline&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=nkosanamahungela-dev/NexaMusic-Window&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=nkosanamahungela-dev/NexaMusic-Window&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=nkosanamahungela-dev/NexaMusic-Window&type=date&legend=top-left" />
- </picture>
-</a>
-
-<div align="center">
 <h2 id="features">Disclaimer & Legal Notice</h2>
 <div align="left">
 
