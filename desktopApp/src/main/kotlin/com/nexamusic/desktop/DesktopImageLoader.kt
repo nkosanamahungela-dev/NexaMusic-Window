@@ -55,7 +55,7 @@ private class OfflineArtworkFetcher(
  * in-memory bitmap cache and disabling weak references (which prevent GC from
  * reclaiming Skia image buffers under native memory pressure).
  *
- * Evicted bitmaps fall back to a 100 MiB local disk cache on SSD, ensuring
+ * Evicted bitmaps fall back to a 128 MiB local disk cache on SSD, ensuring
  * that re-visiting screens does not require network re-fetches.
  */
 internal object DesktopImageLoader {

@@ -13,7 +13,7 @@ import java.nio.file.Path
 internal object DesktopPageMemoryPolicy {
     // Stay above normal JVM + Skia + native audio baseline so switching tabs
     // does not constantly evict inactive pages and force full network reloads.
-    const val TRIM_THRESHOLD_BYTES = 650L * 1_024L * 1_024L
+    const val TRIM_THRESHOLD_BYTES = 900L * 1_024L * 1_024L
     // The active page may have no inactive sibling to evict. Throttle full native/heap
     // trimming to avoid oscillating frame textures or starving playback every 5-second poll.
     const val ACTIVE_PAGE_TRIM_COOLDOWN_NS = 30L * 1_000_000_000L

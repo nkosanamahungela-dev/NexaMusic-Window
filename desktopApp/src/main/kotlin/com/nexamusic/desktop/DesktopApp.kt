@@ -2990,7 +2990,6 @@ internal fun NexaMusicDesktopApp(
         openedArtist = target
         artistState = UiState.Loading
         artistReloads++
-        DesktopImageLoader.trimMemory()
     }
 
     /**

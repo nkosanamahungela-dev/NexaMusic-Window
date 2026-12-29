@@ -19,7 +19,7 @@ class DesktopPageMemoryPolicyTest {
     }
 
     @Test fun thresholdStaysAboveNormalDesktopBaseline() {
-        assertEquals(650L * 1024L * 1024L, DesktopPageMemoryPolicy.TRIM_THRESHOLD_BYTES)
+        assertEquals(900L * 1024L * 1024L, DesktopPageMemoryPolicy.TRIM_THRESHOLD_BYTES)
     }
 
     @Test fun noInactivePageTrimIsThrottled() {
