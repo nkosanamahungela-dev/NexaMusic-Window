@@ -120,7 +120,7 @@ android {
         create("dev") {
             dimension = "env"
             applicationId = "com.nexamusic.music.dev"
-            resValue("string", "app_name", "NexaMusic Dev")
+            resValue("string", "app_name", "NexaMusic")
         }
         create("prod") {
             dimension = "env"
