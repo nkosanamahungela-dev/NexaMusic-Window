@@ -22,6 +22,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
@@ -54,7 +56,12 @@ internal fun DesktopAppIconPicker() {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Image(painterResource(icon.resource), null, Modifier.size(56.dp))
+                Image(
+                    painterResource(icon.resource),
+                    null,
+                    Modifier.size(56.dp),
+                    colorFilter = if (icon == DesktopAppIcon.MINT_N) ColorFilter.tint(Color(0xFFCBE7CC)) else null,
+                )
                 Text(
                     DesktopStrings[icon.labelKey, icon.defaultLabel],
                     color = palette.foreground,

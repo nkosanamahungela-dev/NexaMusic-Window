@@ -1,6 +1,12 @@
 name: Build NexaMusic Windows Installer
 
 on:
+  push:
+    branches:
+      - rebrand/nexamusic-desktop
+    paths:
+      - "desktopApp/**"
+      - ".github/workflows/build-windows.yml"
   workflow_dispatch:
     inputs:
       version:

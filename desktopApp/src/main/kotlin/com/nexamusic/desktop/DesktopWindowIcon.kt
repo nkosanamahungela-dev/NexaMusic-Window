@@ -34,8 +34,16 @@ internal object DesktopWindowIcon {
         renderedCache[icon] ?: withContext(Dispatchers.IO) {
             renderedCache[icon]?.let { return@withContext it }
             val asset = runCatching { Res.readBytes(icon.assetPath) }.getOrNull() ?: return@withContext emptyList()
-            val source = runCatching { ImageIO.read(ByteArrayInputStream(asset)) }.getOrNull()
+            val decoded = runCatching { ImageIO.read(ByteArrayInputStream(asset)) }.getOrNull()
                 ?: return@withContext emptyList()
+            val source = if (icon == DesktopAppIcon.MINT_N) {
+                BufferedImage(decoded.width, decoded.height, BufferedImage.TYPE_INT_ARGB).also { tinted ->
+                    for (y in 0 until decoded.height) for (x in 0 until decoded.width) {
+                        val alpha = decoded.getRGB(x, y) ushr 24
+                        tinted.setRGB(x, y, (alpha shl 24) or 0x00CBE7CC)
+                    }
+                }
+            } else decoded
             val images = WINDOW_SIZES.map { size ->
                 val output = BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB)
                 val graphics = output.createGraphics()
