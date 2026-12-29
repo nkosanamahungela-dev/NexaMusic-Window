@@ -37,7 +37,7 @@ internal object DesktopUpdateChecker {
         repeat(3) { attempt ->
             val response = http.get("https://api.github.com/repos/$REPOSITORY/releases?per_page=100") {
                 header("Accept", "application/vnd.github+json")
-                header("User-Agent", "NexaMusic-Desktop-Revived-updater")
+                header("User-Agent", "NexaMusic-Desktop-updater")
             }
             val status = response.status.value
             check(status !in setOf(403, 429) || response.headers["X-RateLimit-Remaining"] != "0") {
@@ -77,8 +77,10 @@ internal object DesktopUpdateChecker {
                 Asset(name, download, field("size").toLongOrNull() ?: 0,
                     field("digest").removePrefix("sha256:").takeIf { field("digest").startsWith("sha256:") && it.matches(Regex("[a-fA-F0-9]{64}")) })
             }
-            val expected = installation.format.suffix?.let { "NexaMusic-$version$it" }
-            val asset = assets.filter { it.name == expected && it.size > 0 }.singleOrNull()
+            val expectedNames = installation.format.suffix?.let { suffix ->
+                listOf("NexaMusic-$version$suffix", "BitChord-$version$suffix")
+            }.orEmpty()
+            val asset = assets.filter { it.name in expectedNames && it.size > 0 }.singleOrNull()
             Release(version, url, value("body").take(32_000), preview, asset,
                 assets.filter { it.name == "SHA256SUMS" && it.size in 1..262144 }.singleOrNull())
         }
