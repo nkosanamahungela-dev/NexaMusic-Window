@@ -8,22 +8,19 @@
 <br>
 <br>
 
-<h1><img width="577" height="41"
-     alt="BitChord Desktop Revived - YouTube Music Desktop App for Windows and Linux"
-     src="https://github.com/user-attachments/assets/dc498e1b-f9c7-4d0d-a173-a4669c193e9c" /></h1>
+<h1>NexaMusic Desktop</h1>
 
 
-**A desktop Youtube Music Client, with aesthetics inspired by Apple Music.**
+**A modern Kotlin Multiplatform music experience for Windows and Linux.**
 
-**BitChord Desktop Revived** is a modern YouTube Music desktop app for Windows and Linux, evolving the BitChord desktop experience with active development and community-driven features. It brings together a sleek Liquid Glass interface, high-fidelity audio playback, and native desktop-first controls.
+**NexaMusic Desktop** brings together a sleek Liquid Glass interface, high-fidelity audio playback, and native desktop-first controls.
 
 
 <br/>
 
-[![Latest release](https://img.shields.io/github/v/release/Bntagaaa/BitChord-Desktop-Revived?style=for-the-badge&labelColor=0d1117)](https://github.com/Bntagaaa/BitChord-Desktop-Revived/releases)
-[![License](https://img.shields.io/github/license/Bntagaaa/BitChord-Desktop-Revived?style=for-the-badge&labelColor=0d1117)](LICENSE)
-[![Downloads](https://img.shields.io/github/downloads/Bntagaaa/BitChord-Desktop-Revived/total?style=for-the-badge&labelColor=0d1117)](https://github.com/Bntagaaa/BitChord-Desktop-Revived/releases)
-[![Join Our Discord Server](https://img.shields.io/badge/JOIN%20OUR-DISCORD%20SERVER-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/YqCYWg4aMx)
+[![Linux](https://img.shields.io/badge/Linux-supported-FCC624?style=for-the-badge&logo=linux&logoColor=black)](#downloads)
+[![Windows](https://img.shields.io/badge/Windows-supported-0078D4?style=for-the-badge&logo=windows&logoColor=white)](#downloads)
+[![Kotlin Multiplatform](https://img.shields.io/badge/Kotlin-Multiplatform-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](#building-from-source)
 
 
 
@@ -101,9 +98,9 @@
 </div>
 
 <div align="center">
-<h2 id="downloads">Download BitChord Desktop Revived</h2>
+<h2 id="downloads">Download NexaMusic Desktop</h2>
 
-<a href="https://github.com/Bntagaaa/BitChord-Desktop-Revived/releases" target="_blank" rel="noopener noreferrer"><img src="https://github.com/Bntagaaa/BitChord-Desktop-Revived/blob/1.9.1/yeyyeyyyyeyey-Artboard-1.svg" alt="Download BitChord Desktop Revived for Windows and Linux" height="55"/></a>
+<a href="https://github.com/Bntagaaa/BitChord-Desktop-Revived/releases" target="_blank" rel="noopener noreferrer"><img src="https://github.com/Bntagaaa/BitChord-Desktop-Revived/blob/1.9.1/yeyyeyyyyeyey-Artboard-1.svg" alt="Download NexaMusic Desktop for Windows and Linux" height="55"/></a>
 <a href="https://github.com/Bntagaaa/BitChord-Desktop-Revived/releases" target="_blank" rel="noopener noreferrer"><img src="https://github.com/Bntagaaa/BitChord-Desktop-Revived/blob/main/yeyyeyyyyeyey-Artboard-1-copy.svg" alt="Download BitChord Desktop Revived for Windows and Linux" height="55"/></a>
 
 **Note:** For the Android APK, download it from [BitChord Android Connect](https://github.com/Bntagaaa/BitChord-Android-Connect/releases).
