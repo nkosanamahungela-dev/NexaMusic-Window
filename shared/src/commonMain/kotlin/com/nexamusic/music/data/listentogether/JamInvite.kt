@@ -17,10 +17,22 @@ object JamInvite {
     /** The normalized party code, for the public invite URL shape only. */
     fun parse(value: String?): String? {
         val text = value?.trim() ?: return null
-        val prefix = "$ORIGIN/invite/"
-        if (!text.startsWith(prefix, ignoreCase = true)) return null
-        // Not removePrefix: it is case-sensitive, and the check above is not.
-        val code = text.substring(prefix.length).substringBefore('?').substringBefore('#')
+        val schemeEnd = text.indexOf("://")
+        if (schemeEnd <= 0 || !text.substring(0, schemeEnd).equals("https", ignoreCase = true)) return null
+
+        val remainder = text.substring(schemeEnd + 3)
+        val authority = remainder.substringBefore('/')
+        val host = authority.lowercase()
+        // Bitchord was the original public invite domain; both published domains
+        // remain valid, but arbitrary hosts, ports and user-info are rejected.
+        if (host != "nexamusic.kushagrasingh.in" && host != "bitchord.kushagrasingh.in") return null
+
+        val path = remainder.substringAfter('/', missingDelimiterValue = "")
+            .substringBefore('?')
+            .substringBefore('#')
+        val segments = path.split('/')
+        if (segments.size != 2 || !segments[0].equals("invite", ignoreCase = true)) return null
+        val code = segments[1]
         if (code.length != CODE_LENGTH || !code.all(Char::isLetterOrDigit)) return null
         return code.uppercase()
     }
