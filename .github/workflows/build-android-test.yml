@@ -8,6 +8,8 @@ on:
       - rebrand/nexamusic-desktop
     paths:
       - "app/**"
+      - "desktopApp/**"
+      - "backend/deploy/**"
       - "shared/**"
       - "sharedUi/**"
       - "gradle/**"
