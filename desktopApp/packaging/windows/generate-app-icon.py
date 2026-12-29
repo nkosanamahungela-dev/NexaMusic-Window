@@ -10,6 +10,7 @@ with Image.open(SOURCE) as image:
     image = image.convert("RGBA")
     if image.width != image.height:
         raise SystemExit(f"Expected a square icon, got {image.size}")
+    image = image.resize((256, 256), Image.Resampling.LANCZOS)
     image.save(TARGET, format="ICO", sizes=SIZES)
 
 with Image.open(TARGET) as icon:
