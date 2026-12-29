@@ -308,6 +308,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import nexamusic.desktopapp.generated.resources.Res
+import nexamusic.desktopapp.generated.resources.app_icon
 import nexamusic.desktopapp.generated.resources.album_back
 import nexamusic.desktopapp.generated.resources.album_checkmark
 import nexamusic.desktopapp.generated.resources.album_close

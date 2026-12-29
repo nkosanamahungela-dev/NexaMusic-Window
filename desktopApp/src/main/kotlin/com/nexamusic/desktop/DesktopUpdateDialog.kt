@@ -17,6 +17,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.painterResource
 import nexamusic.desktopapp.generated.resources.Res
+import nexamusic.desktopapp.generated.resources.app_icon
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
