@@ -146,8 +146,6 @@ Created and maintained by **[@nkosanamahungela-dev](https://github.com/nkosanama
 
 Special thanks to **[@nkosanamahungela-dev](https://github.com/nkosanamahungela-dev)** for leading the NexaMusic Desktop project, its ongoing development, and its direction.
 
-The desktop project builds on the original upstream foundation. Special thanks to **[@kushagrasinghx](https://github.com/kushagrasinghx)** and all upstream contributors for their work.
-
 NexaMusic Desktop preserves the original project's core architecture while introducing desktop-focused improvements, the Visual Astra interface, and additional features for Windows and Linux.
 
 <div align="center">
