@@ -48,7 +48,7 @@ jobs:
           import os
           import subprocess
 
-          tracked = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\\0")
+          tracked = subprocess.check_output(["git", "ls-files", "-z"]).decode().split(chr(0))
           text_ext = {
               ".kt", ".java", ".kts", ".gradle", ".properties", ".xml", ".toml",
               ".yml", ".yaml", ".md", ".txt", ".json", ".sh", ".bat", ".ps1",
@@ -65,7 +65,7 @@ jobs:
               if not path.is_file() or path.suffix.lower() not in text_ext:
                   continue
               raw = path.read_bytes()
-              if b"\\0" in raw:
+              if bytes([0]) in raw:
                   continue
               try:
                   source = raw.decode("utf-8")
