@@ -1,4 +1,5 @@
 name: Build Android Test APK
+run-name: Verify NexaMusic desktop and Android branding
 
 on:
   workflow_dispatch:
