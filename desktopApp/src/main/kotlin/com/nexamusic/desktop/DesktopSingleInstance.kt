@@ -120,7 +120,7 @@ internal object DesktopSingleInstance {
                     }
                 }
             }
-        }, "bitchord-single-instance").apply {
+        }, "nexamusic-single-instance").apply {
             isDaemon = true
             start()
         }
