@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-shot installer for the Listen Together server on an Oracle Cloud
+# One-shot installer for the NexaMusic Listen Together server on an Oracle Cloud
 # (or any Ubuntu 22.04/24.04) VM. Safe to re-run: it rebuilds and restarts.
 #
 #   sudo DOMAIN=jam.nexamusic.kushagrasingh.in bash deploy/setup.sh
@@ -31,20 +31,40 @@ if ! /usr/local/go/bin/go version 2>/dev/null | grep -q "go$GO_VERSION"; then
   rm -rf /usr/local/go && tar -C /usr/local -xzf /tmp/go.tgz && rm /tmp/go.tgz
 fi
 
+echo "== migrate previous service"
+# Stop the previous units before moving their executable and state directory.
+systemctl disable --now bitchord-jam.service 2>/dev/null || true
+systemctl disable --now bitchord-keepalive.service 2>/dev/null || true
+rm -f /etc/systemd/system/bitchord-jam.service /etc/systemd/system/bitchord-keepalive.service
+
+# Rename the service account/group in place when upgrading an existing VM.
+if id bitchord >/dev/null 2>&1 && ! id nexamusic >/dev/null 2>&1; then
+  usermod --login nexamusic bitchord
+  if getent group bitchord >/dev/null 2>&1 && ! getent group nexamusic >/dev/null 2>&1; then
+    groupmod --new-name nexamusic bitchord
+  fi
+fi
+id nexamusic >/dev/null 2>&1 || useradd --system --user-group --no-create-home --shell /usr/sbin/nologin nexamusic
+
+# Preserve any existing server files while moving to the new directory name.
+if [ -d /opt/bitchord-jam ]; then
+  install -d /opt/nexamusic-jam
+  cp -a /opt/bitchord-jam/. /opt/nexamusic-jam/
+  rm -rf /opt/bitchord-jam
+fi
+
 echo "== build"
-id bitchord >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin bitchord
-install -d -o bitchord -g bitchord /opt/bitchord-jam
-(cd "$BACKEND_DIR" && /usr/local/go/bin/go build -o /opt/bitchord-jam/server .)
-chown bitchord:bitchord /opt/bitchord-jam/server
+install -d -o nexamusic -g nexamusic /opt/nexamusic-jam
+(cd "$BACKEND_DIR" && /usr/local/go/bin/go build -o /opt/nexamusic-jam/server .)
+chown nexamusic:nexamusic /opt/nexamusic-jam/server
 
 echo "== service"
-install -m 644 "$BACKEND_DIR/deploy/bitchord-jam.service" /etc/systemd/system/bitchord-jam.service
+install -m 644 "$BACKEND_DIR/deploy/nexamusic-jam.service" /etc/systemd/system/nexamusic-jam.service
+install -m 644 "$BACKEND_DIR/deploy/nexamusic-keepalive.service" /etc/systemd/system/nexamusic-keepalive.service
 systemctl daemon-reload
-systemctl enable bitchord-jam
-systemctl restart bitchord-jam
-install -m 644 "$BACKEND_DIR/deploy/bitchord-keepalive.service" /etc/systemd/system/bitchord-keepalive.service
-systemctl daemon-reload
-systemctl enable --now bitchord-keepalive
+systemctl enable nexamusic-jam
+systemctl restart nexamusic-jam
+systemctl enable --now nexamusic-keepalive
 
 echo "== caddy (HTTPS + WebSocket proxy)"
 if ! command -v caddy >/dev/null; then
@@ -59,8 +79,14 @@ if ! cmp -s /tmp/Caddyfile /etc/caddy/Caddyfile; then
 fi
 
 echo "== deploy hook"
-echo "$DOMAIN" > /etc/bitchord-domain
-install -m 755 "$BACKEND_DIR/deploy/bitchord-deploy.sh" /usr/local/sbin/bitchord-deploy
+if [ -f /etc/bitchord-domain ] && [ ! -f /etc/nexamusic-domain ]; then
+  mv /etc/bitchord-domain /etc/nexamusic-domain
+fi
+echo "$DOMAIN" > /etc/nexamusic-domain
+install -m 755 "$BACKEND_DIR/deploy/nexamusic-deploy.sh" /usr/local/sbin/nexamusic-deploy
+# Keep an alias for a pre-existing forced-command deploy key until its server-side
+# authorized_keys entry is updated separately.
+ln -sfn /usr/local/sbin/nexamusic-deploy /usr/local/sbin/bitchord-deploy
 
 echo "== firewall"
 # Oracle's Ubuntu images ship an iptables REJECT rule that blocks everything
