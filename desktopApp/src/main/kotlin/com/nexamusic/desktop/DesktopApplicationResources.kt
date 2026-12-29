@@ -15,7 +15,7 @@ internal object DesktopApplicationResources {
 
     fun installShutdownHook() {
         if (hookInstalled.compareAndSet(false, true)) {
-            Runtime.getRuntime().addShutdownHook(Thread(::close, "bitchord-resource-close"))
+            Runtime.getRuntime().addShutdownHook(Thread(::close, "nexamusic-resource-close"))
         }
     }
 
