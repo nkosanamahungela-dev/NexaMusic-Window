@@ -668,7 +668,7 @@ val windowsPortableAssemble by tasks.registering {
             ZipFile(jar).use { zip -> zip.getEntry(entry) != null }
         }
         val problems = buildList {
-            if (!holds("com/music/bitchord/desktop/MainKt.class")) {
+            if (!holds("com/nexamusic/desktop/MainKt.class")) {
                 add("the NexaMusic desktop entry point is missing")
             }
             if (!holds("androidx/compose/runtime/Composer.class")) {
