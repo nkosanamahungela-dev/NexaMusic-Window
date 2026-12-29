@@ -11,8 +11,42 @@ import java.util.UUID
 import java.util.prefs.Preferences
 
 /** Small OS-backed store for desktop state; no Android Context is required. */
+private fun openNexaMusicPreferences(): Preferences {
+    val root = Preferences.userRoot()
+    val current = root.node("com.nexamusic.desktop")
+    val legacy = root.node("com.music.bitchord.desktop")
+    val legacyParent = legacy.parent()
+
+    fun copyNode(source: Preferences, destination: Preferences) {
+        source.keys().forEach { key ->
+            if (destination.get(key, null) == null) {
+                source.get(key, null)?.let { destination.put(key, it) }
+            }
+        }
+        source.childrenNames().forEach { child ->
+            copyNode(source.node(child), destination.node(child))
+        }
+    }
+
+    val hasLegacyData = runCatching {
+        legacy.keys().isNotEmpty() || legacy.childrenNames().isNotEmpty()
+    }.getOrDefault(false)
+    if (hasLegacyData) {
+        copyNode(legacy, current)
+        current.flush()
+    }
+    // Remove the old preference node only after the new node has been flushed.
+    runCatching { legacy.removeNode() }
+    runCatching {
+        if (legacyParent.keys().isEmpty() && legacyParent.childrenNames().isEmpty()) {
+            legacyParent.removeNode()
+        }
+    }
+    return current
+}
+
 class DesktopPersistence internal constructor(internal val preferences: Preferences) {
-    constructor() : this(Preferences.userRoot().node("com.music.bitchord.desktop"))
+    constructor() : this(openNexaMusicPreferences())
     private val sourceJson = Json {
         ignoreUnknownKeys = true
         encodeDefaults = true
