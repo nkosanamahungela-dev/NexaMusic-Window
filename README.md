@@ -31,7 +31,7 @@
 > [!IMPORTANT]
 > NexaMusic Desktop is independently maintained and released from this repository. The credits below acknowledge upstream projects, contributors, and community work that helped make this project possible.
 
-> **Android:** Check the [NexaMusic releases](https://github.com/nkosanamahungela-dev/NexaMusic-Window/releases) for available builds.
+> **Android app:** [NexaMusic for Android](https://github.com/nkosanamahungela-dev/NexaMusic).
 
 <div align="center">
 
@@ -103,7 +103,7 @@
 [![Download for Windows](https://img.shields.io/badge/Download-Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/nkosanamahungela-dev/NexaMusic-Window/releases)
 [![Download for Linux](https://img.shields.io/badge/Download-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/nkosanamahungela-dev/NexaMusic-Window/releases)
 
-**Note:** For the Android APK, download it from [NexaMusic Android Connect](https://github.com/nkosanamahungela-dev/NexaMusic-Window/releases).
+**Android app:** [NexaMusic for Android](https://github.com/nkosanamahungela-dev/NexaMusic).
 
 
 </div>
@@ -140,19 +140,11 @@ Linux:
 
 ### Original Project
 
-Special thanks to **[@kushagrasinghx](https://github.com/kushagrasinghx)**, the original upstream creator, and all contributors for building the foundation that made this project possible.
+Created and maintained by **[@nkosanamahungela-dev](https://github.com/nkosanamahungela-dev)**.
+
+The desktop project builds on the original upstream foundation. Special thanks to **[@kushagrasinghx](https://github.com/kushagrasinghx)** and all upstream contributors for their work.
 
 NexaMusic Desktop — Revived preserves the original project's core architecture while introducing desktop-focused improvements, the Visual Astra interface, and additional features for Windows and Linux.
-
-### Acknowledgements
-
-We would also like to recognize the following projects and their contributors:
-
-- **Original upstream project** — The open-source foundation providing the core playback engine, music integrations, and application architecture.
-- **Community desktop contributions** — Thanks to [@jackychan4891](https://github.com/jackychan4891) and contributors. Portions of the Apple Music artist-motion implementation, including artwork metadata handling, HLS video selection, and playback improvements, have been adapted for this project.
-- **The open-source community** — Everyone who contributes code, reports issues, tests builds, or helps improve the project.
-
-We sincerely appreciate the work and dedication of all developers whose contributions continue to make NexaMusic better.
 
 <div align="center">
 
