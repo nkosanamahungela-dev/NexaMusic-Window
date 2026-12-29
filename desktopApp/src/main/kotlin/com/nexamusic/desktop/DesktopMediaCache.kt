@@ -20,7 +20,24 @@ internal object DesktopMediaCache {
     val directory: Path by lazy {
         val state = System.getenv("XDG_CACHE_HOME")?.takeIf(String::isNotBlank)
             ?: "${System.getProperty("user.home")}/.cache"
-        Path.of(state, "bitchord", "media").also { runCatching { Files.createDirectories(it) } }
+        val legacy = Path.of(state, "bitchord", "media")
+        val current = Path.of(state, "nexamusic", "media")
+        runCatching { Files.createDirectories(current) }
+        // Carry cached artwork across the rename; existing NexaMusic entries win on collision.
+        if (Files.isDirectory(legacy)) {
+            runCatching {
+                Files.list(legacy).use { stream ->
+                    stream.filter(Files::isRegularFile).forEach { old ->
+                        val target = current.resolve(old.fileName)
+                        if (Files.exists(target)) Files.deleteIfExists(old)
+                        else Files.move(old, target)
+                    }
+                }
+                Files.deleteIfExists(legacy)
+                Files.deleteIfExists(legacy.parent)
+            }
+        }
+        current
     }
 
      /** The cached file for [url], or null when nothing has been kept for it. */
