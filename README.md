@@ -144,7 +144,7 @@ Created and maintained by **[@nkosanamahungela-dev](https://github.com/nkosanama
 
 The desktop project builds on the original upstream foundation. Special thanks to **[@kushagrasinghx](https://github.com/kushagrasinghx)** and all upstream contributors for their work.
 
-NexaMusic Desktop — Revived preserves the original project's core architecture while introducing desktop-focused improvements, the Visual Astra interface, and additional features for Windows and Linux.
+NexaMusic Desktop preserves the original project's core architecture while introducing desktop-focused improvements, the Visual Astra interface, and additional features for Windows and Linux.
 
 <div align="center">
 
@@ -152,7 +152,7 @@ NexaMusic Desktop — Revived preserves the original project's core architecture
 <div align="center">
 
 <div align="left">
-NexaMusic Desktop — Revived is distributed under the **[GNU General Public License v3.0](https://github.com/nkosanamahungela-dev/NexaMusic-Window/blob/main/LICENSE)**.
+NexaMusic Desktop is distributed under the **[GNU General Public License v3.0](https://github.com/nkosanamahungela-dev/NexaMusic-Window/blob/main/LICENSE)**.
 
 This project builds upon GPL-licensed source code from the upstream repository and compatible community contributions. Original copyright notices and applicable license terms remain in effect.
 
