@@ -2,8 +2,8 @@
 # with MinGW's runtime DLLs available on PATH.
 [CmdletBinding()]
 param(
-    [string]$DllPath = "desktopApp/build/native/windows/bitchord_analysis.dll",
-    [string]$AppRoot = "desktopApp/build/compose/binaries/main/app/BitChord",
+    [string]$DllPath = "desktopApp/build/native/windows/nexamusic_analysis.dll",
+    [string]$AppRoot = "desktopApp/build/compose/binaries/main/app/NexaMusic",
     [switch]$NativeOnly
 )
 
@@ -62,7 +62,7 @@ function Invoke-AutomixJniProbe([string]$NativePath) {
         $source = Join-Path $PSScriptRoot "native/TrackFeatures.java"
         & javac -d $probe $source
         if ($LASTEXITCODE -ne 0) { throw "JNI probe compilation failed" }
-        & java -cp $probe com.music.bitchord.playback.smart.TrackFeatures $NativePath
+        & java -cp $probe com.nexamusic.music.playback.smart.TrackFeatures $NativePath
         if ($LASTEXITCODE -ne 0) { throw "JNI analyser regression failed" }
     } finally {
         Remove-Item -LiteralPath $probe -Recurse -Force
@@ -85,8 +85,8 @@ $resources = @(& jar tf $jars[0].FullName)
 if ($LASTEXITCODE -ne 0) {
     throw "Cannot inspect packaged desktopApp jar (exit code $LASTEXITCODE)"
 }
-if ($resources -notcontains "native/bitchord_analysis.dll") {
-    throw "Packaged desktopApp jar is missing native/bitchord_analysis.dll"
+if ($resources -notcontains "native/nexamusic_analysis.dll") {
+    throw "Packaged desktopApp jar is missing native/nexamusic_analysis.dll"
 }
 $models = @($resources | Where-Object { $_ -match '^models/.+\.onnx$' })
 if ($models.Count -ne 0) {
@@ -117,8 +117,8 @@ try {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $archive = [System.IO.Compression.ZipFile]::OpenRead($jars[0].FullName)
     try {
-        $entry = $archive.GetEntry("native/bitchord_analysis.dll")
-        $packagedDll = Join-Path $extracted "bitchord_analysis.dll"
+        $entry = $archive.GetEntry("native/nexamusic_analysis.dll")
+        $packagedDll = Join-Path $extracted "nexamusic_analysis.dll"
         [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $packagedDll)
     } finally { $archive.Dispose() }
     if ((Get-FileHash $packagedDll).Hash -ne (Get-FileHash $dll).Hash) {

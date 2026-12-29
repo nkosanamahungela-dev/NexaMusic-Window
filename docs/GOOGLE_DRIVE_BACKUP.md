@@ -1,16 +1,16 @@
 # Google Drive Backup & Restore
 
-BitChord's Backup and Restore feature lets you preserve supported settings and listening data, restore a backed-up device, and sync Replay listening information across devices using Google Drive.
+NexaMusic's Backup and Restore feature lets you preserve supported settings and listening data, restore a backed-up device, and sync Replay listening information across devices using Google Drive.
 
 ## Requirement
-- BitChord Dekstop Revived Version 1.10.2 or newer
+- NexaMusic Dekstop Revived Version 1.10.2 or newer
 - Google Drive Account for backup
 
 ## Get started
 
 1. Open **Settings → Backup and Restore → Google Drive Backup**.
 2. Sign in to your Google account using the browser and review the requested permission. If the browser does not open, use **Copy sign-in link**.
-3. Return to BitChord after granting consent.
+3. Return to NexaMusic after granting consent.
 4. Under **Choose this device**, create a new device entry or select an existing backup to restore.
 5. Use the manual sync action to create or update your backup. Check the sync status and last action for the result.
 
@@ -49,15 +49,15 @@ You can rename your device, view stored device backups, or remove a backup from 
 
 ## Local JSON backup
 
-The **Backup and Restore** settings also provide **Export data** and **Import data**. Export creates a file named like `bitchord-backup-YYYY-MM-DD.json`. Keep it somewhere safe. Import accepts compatible BitChord backup files, including the shared Android backup format, subject to version compatibility.
+The **Backup and Restore** settings also provide **Export data** and **Import data**. Export creates a file named like `bitchord-backup-YYYY-MM-DD.json`. Keep it somewhere safe. Import accepts compatible NexaMusic backup files, including the shared Android backup format, subject to version compatibility.
 
 ## Privacy and security
 
-BitChord requests the Google Drive application-data scope (`https://www.googleapis.com/auth/drive.appdata`). Backups are stored in the hidden app-specific Drive folder rather than the user's ordinary files. This scope does not grant access to unrelated Drive files.
+NexaMusic requests the Google Drive application-data scope (`https://www.googleapis.com/auth/drive.appdata`). Backups are stored in the hidden app-specific Drive folder rather than the user's ordinary files. This scope does not grant access to unrelated Drive files.
 
 Google authentication uses a browser-based OAuth flow with PKCE and a local callback. The implementation in PR #252 uses secure credential storage when available; when it is unavailable, the app warns that authorization lasts only for the current session. Do not share OAuth tokens, sign-in links or backup contents in public issues.
 
-To disconnect, choose **Disconnect** and confirm. This stops syncing on this PC and removes downloaded peer Replay data; existing cloud backups are not deleted. You can also review or revoke BitChord's access through your [Google Account connections](https://myaccount.google.com/connections).
+To disconnect, choose **Disconnect** and confirm. This stops syncing on this PC and removes downloaded peer Replay data; existing cloud backups are not deleted. You can also review or revoke NexaMusic's access through your [Google Account connections](https://myaccount.google.com/connections).
 
 ## Troubleshooting
 
@@ -70,9 +70,9 @@ To disconnect, choose **Disconnect** and confirm. This stops syncing on this PC 
 | No backups appear | Verify the Google account and refresh the device list. |
 | Sync or restore fails | Review the last action message, check connectivity and retry. Keep an independent local export before restoring. |
 
-Report problems in the [GitHub issue tracker](https://github.com/Bntagaaa/BitChord-Desktop-Revived/issues). Include the app version, OS and sanitized error message.
+Report problems in the [GitHub issue tracker](https://github.com/nkosanamahungela-dev/NexaMusic-Window/issues). Include the app version, OS and sanitized error message.
 
 
-## Will Backup, Restore and Sync work with BitChord Mobie
-- Yes local backup and Google Drive sycn will fully work with my own Bitchord Mobile Fork [BitChord Android Connect build](https://github.com/Bntagaaa/BitChord-Android-Connect).
-- Partially yes, with the original BitChord or other forks. Why? Google Drive Backup uses a separate OAuth configuration and app-specific storage, which means cloud backups are not directly interchangeable between different implementations. However, local JSON backup and restore have been tested and confirmed to work with the original BitChord. Compatibility with other forks may vary.
+## Will Backup, Restore and Sync work with NexaMusic Mobie
+- Yes local backup and Google Drive sycn will fully work with my own Bitchord Mobile Fork [NexaMusic Android Connect build](https://github.com/Bntagaaa/NexaMusic-Android-Connect).
+- Partially yes, with the original NexaMusic or other forks. Why? Google Drive Backup uses a separate OAuth configuration and app-specific storage, which means cloud backups are not directly interchangeable between different implementations. However, local JSON backup and restore have been tested and confirmed to work with the original NexaMusic. Compatibility with other forks may vary.

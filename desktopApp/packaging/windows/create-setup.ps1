@@ -45,7 +45,7 @@ $msiSize = (Get-Item -LiteralPath $msiFile).Length
 if ($msiSize -lt 100 -or $msiSize -gt 4GB) { throw 'Invalid MSI size.' }
 
 $iconFile = (Resolve-Path -LiteralPath $Icon).Path
-$bundleSource = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot 'BitChordBundle.wxs')).Path
+$bundleSource = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot 'NexaMusicBundle.wxs')).Path
 $candle = Resolve-WixTool 'candle.exe'
 $light = Resolve-WixTool 'light.exe'
 
@@ -61,24 +61,24 @@ $tempRoot = if ($env:RUNNER_TEMP) { $env:RUNNER_TEMP } else { [IO.Path]::GetTemp
 $work = Join-Path $tempRoot "bitchord-burn-$([guid]::NewGuid().ToString('N'))"
 New-Item -ItemType Directory -Force $work | Out-Null
 try {
-    $wixobj = Join-Path $work 'BitChordBundle.wixobj'
+    $wixobj = Join-Path $work 'NexaMusicBundle.wixobj'
     & $candle -nologo -ext WixBalExtension `
         "-dMsiPath=$msiFile" `
         "-dIconPath=$iconFile" `
         "-dProductVersion=$productVersion" `
         -out $wixobj $bundleSource
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $wixobj)) {
-        throw "WiX candle.exe failed to compile BitChordBundle.wxs (exit $LASTEXITCODE)."
+        throw "WiX candle.exe failed to compile NexaMusicBundle.wxs (exit $LASTEXITCODE)."
     }
 
     & $light -nologo -spdb -ext WixBalExtension `
         -out $destination $wixobj
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $destination)) {
-        throw "WiX light.exe failed to link BitChord Burn setup.exe (exit $LASTEXITCODE)."
+        throw "WiX light.exe failed to link NexaMusic Burn setup.exe (exit $LASTEXITCODE)."
     }
 
     $digest = (Get-FileHash -LiteralPath $msiFile -Algorithm SHA256).Hash.ToLowerInvariant()
-    Write-Output "BitChord WiX Burn setup: wrapped exact MSI ($productVersion), $msiSize bytes, SHA256=$digest"
+    Write-Output "NexaMusic WiX Burn setup: wrapped exact MSI ($productVersion), $msiSize bytes, SHA256=$digest"
 } finally {
     Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue
 }

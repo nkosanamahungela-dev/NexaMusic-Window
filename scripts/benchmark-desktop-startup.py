@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Benchmark a packaged BitChord launcher from the current GUI session."""
+"""Benchmark a packaged NexaMusic launcher from the current GUI session."""
 import argparse
 import base64
 import hashlib
@@ -51,7 +51,7 @@ def seed_synthetic_library(profile):
     # alternate Base64 alphabet avoids characters that are unsafe in a directory.
     java_alphabet = "!\"#$%&'(),-.:;<>@[]^`_{|}~abcdefghijklmnopqrstuvwxyz0123456789+?"
     standard_alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
-    name = base64.b64encode("com.music.bitchord.desktop".encode("utf-16-be")).decode()
+    name = base64.b64encode("com.nexamusic.music.desktop".encode("utf-16-be")).decode()
     prefs = profile / "preferences" / ".java" / ".userPrefs" / (
         "_" + name.translate(str.maketrans(standard_alphabet, java_alphabet))
     )
@@ -101,15 +101,15 @@ def measure(launcher, root, duration, fixture, jvm_options, synthetic_library):
         "XDG_STATE_HOME": str(profile / "state"),
         "XDG_DATA_HOME": str(profile / "data"),
         "LOCALAPPDATA": str(profile / "local-app-data"),
-        "BITCHORD_PERF_DIAGNOSTICS": "1",
-        "BITCHORD_UPDATE_READY_FILE": str(ready),
-        "BITCHORD_UPDATE_TOKEN": token,
-        "BITCHORD_UPDATE_EXPECTED_LAUNCHER": str(launcher),
+        "NEXAMUSIC_PERF_DIAGNOSTICS": "1",
+        "NEXAMUSIC_UPDATE_READY_FILE": str(ready),
+        "NEXAMUSIC_UPDATE_TOKEN": token,
+        "NEXAMUSIC_UPDATE_EXPECTED_LAUNCHER": str(launcher),
     })
     samples = []
     with (root / "launcher.log").open("wb") as output:
         start = time.monotonic_ns()
-        environment["BITCHORD_LAUNCH_EPOCH_MS"] = str(time.time_ns() // 1_000_000)
+        environment["NEXAMUSIC_LAUNCH_EPOCH_MS"] = str(time.time_ns() // 1_000_000)
         child = subprocess.Popen([str(launcher)], env=environment, stdout=output, stderr=output)
         process = psutil.Process(child.pid)
         tracked = {process.pid: process}
@@ -214,7 +214,7 @@ def summary(results):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--launcher", type=Path, required=True)
-    parser.add_argument("--version", required=True, help="Exact BitChord application version")
+    parser.add_argument("--version", required=True, help="Exact NexaMusic application version")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--runs", type=int, default=10)
     parser.add_argument("--duration", type=float, default=25, help="Total observation seconds per launch")
@@ -237,7 +237,7 @@ def main():
     if os.name == "nt" and args.synthetic_library:
         parser.error("The synthetic profile uses Linux Java Preferences.")
     output.mkdir(parents=True)
-    os.environ["BITCHORD_UPDATE_EXPECTED_VERSION"] = args.version
+    os.environ["NEXAMUSIC_UPDATE_EXPECTED_VERSION"] = args.version
     results = []
     for index in range(args.runs):
         if args.before_run:

@@ -1,4 +1,4 @@
-"""Measure packaged BitChord startup to a viewable X11 window."""
+"""Measure packaged NexaMusic startup to a viewable X11 window."""
 import argparse
 import os
 from pathlib import Path
@@ -20,7 +20,7 @@ if args.runs < 1:
 
 def windows():
     root = subprocess.check_output(["xwininfo", "-root", "-tree"], text=True)
-    return set(re.findall(r'^\s+(0x[0-9a-f]+) "BitChord[^"]*"', root, re.MULTILINE))
+    return set(re.findall(r'^\s+(0x[0-9a-f]+) "NexaMusic[^"]*"', root, re.MULTILINE))
 
 
 def measure(launcher: Path):

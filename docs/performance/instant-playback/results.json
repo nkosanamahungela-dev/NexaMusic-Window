@@ -169,10 +169,10 @@
     "physical_audio_device": false
   },
   "windows_build": {
-    "task": ":desktopApp:windowsPortable -Pbitchord.target=windows",
+    "task": ":desktopApp:windowsPortable -Pnexamusic.target=windows",
     "result": "passed",
     "runtime_tested": false,
-    "limitation": "Linux cross-build; optional bitchord_analysis.dll absent, so archive does not certify live Automix/SMTC/WASAPI or installer operation."
+    "limitation": "Linux cross-build; optional nexamusic_analysis.dll absent, so archive does not certify live Automix/SMTC/WASAPI or installer operation."
   },
   "unverified": [
     "Acoustic TTFAA",

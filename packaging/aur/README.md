@@ -1,4 +1,4 @@
-# BitChord Desktop Revived for Arch Linux / CachyOS
+# NexaMusic Desktop Revived for Arch Linux / CachyOS
 
 This directory contains the **binary AUR package recipe**
 `bitchord-desktop-revived-bin`. It targets Arch Linux and derivatives including
@@ -14,8 +14,8 @@ AUR maintainer has published the package under that name.
 Once this change is merged into `main`:
 
 ```bash
-git clone https://github.com/Bntagaaa/BitChord-Desktop-Revived.git
-cd BitChord-Desktop-Revived/packaging/aur
+git clone https://github.com/nkosanamahungela-dev/NexaMusic-Window.git
+cd NexaMusic-Desktop-Revived/packaging/aur
 makepkg -si
 ```
 
@@ -29,7 +29,7 @@ sudo pacman -S --needed base-devel git
 
 After installation:
 
-- Open **BitChord Desktop Revived** in KDE's Application Launcher.
+- Open **NexaMusic Desktop Revived** in KDE's Application Launcher.
 - Or run `bitchord-desktop-revived` from a terminal.
 - Uninstall with `sudo pacman -Rns bitchord-desktop-revived-bin`.
 
@@ -43,7 +43,7 @@ or GNOME behavior.
 
 User preferences, accounts, and saved sessions are **not** deleted or migrated
 by package install/uninstall. As with standalone AppImage or installer builds,
-a newly replaced executable may prompt onboarding once, under BitChord's
+a newly replaced executable may prompt onboarding once, under NexaMusic's
 per-install welcome policy.
 
 If you previously created `~/.local/share/applications/Bitchord.desktop`
@@ -60,9 +60,9 @@ paru -S bitchord-desktop-revived-bin
 paru -Syu
 ```
 
-This is the same BitChord Linux binary released on GitHub; it is not specially
+This is the same NexaMusic Linux binary released on GitHub; it is not specially
 compiled for CachyOS's x86-64-v3/v4 repositories. The AUR helper converts the
-published Debian payload into a native pacman package without recompiling BitChord.
+published Debian payload into a native pacman package without recompiling NexaMusic.
 
 ## Update and release maintenance
 
@@ -70,7 +70,7 @@ published Debian payload into a native pacman package without recompiling BitCho
    **same Linux job artifact**, computes its SHA-256, and converts it into a
    `.pkg.tar.zst` pacman package. The draft GitHub Release attaches both.
 2. Publish the stable GitHub release (for example `v1.8.3`) with its
-   `BitChord-1.8.3-linux-amd64.deb` and SHA-256 digest.
+   `NexaMusic-1.8.3-linux-amd64.deb` and SHA-256 digest.
 3. `.github/workflows/aur-update.yml` checks the release, updates `PKGBUILD`,
    regenerates `.SRCINFO`, and opens a reviewable GitHub PR.
 4. `.github/workflows/aur-package-check.yml` verifies the source checksum,
@@ -87,7 +87,7 @@ git clone ssh://aur@aur.archlinux.org/bitchord-desktop-revived-bin.git /tmp/bitc
 cp packaging/aur/PKGBUILD packaging/aur/.SRCINFO /tmp/bitchord-aur/
 cd /tmp/bitchord-aur
 git add PKGBUILD .SRCINFO
-git commit -m "Initial BitChord Desktop Revived package"
+git commit -m "Initial NexaMusic Desktop Revived package"
 git push
 ```
 

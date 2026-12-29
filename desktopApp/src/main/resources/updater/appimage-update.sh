@@ -162,7 +162,7 @@ recover() {
         if ! mv -fT -- "$restore" "$current"; then rm -f -- "$restore"; finish 'recovery-failed-rename; preserving backup' 1; fi
         log "rollback-restored backup=$backup"
     fi
-    unset BITCHORD_UPDATE_READY_FILE BITCHORD_UPDATE_TOKEN BITCHORD_UPDATE_EXPECTED_VERSION
+    unset NEXAMUSIC_UPDATE_READY_FILE NEXAMUSIC_UPDATE_TOKEN NEXAMUSIC_UPDATE_EXPECTED_VERSION
     if regular "$current" && [ -x "$current" ]; then
         setsid "$current" </dev/null >/dev/null 2>&1 &
         log "recovery-launch-requested runtime_pid=$!; GUI not yet verified"
@@ -220,7 +220,7 @@ progress 'replacing-appimage'
 if ! mv -fT -- "$staged" "$current"; then recover 'replacement-failed'; fi
 installed=1
 log "replacement-complete path=$current sha256=$expected"
-BITCHORD_UPDATE_READY_FILE="$ready" BITCHORD_UPDATE_TOKEN="$token" BITCHORD_UPDATE_EXPECTED_VERSION="$version" \
+NEXAMUSIC_UPDATE_READY_FILE="$ready" NEXAMUSIC_UPDATE_TOKEN="$token" NEXAMUSIC_UPDATE_EXPECTED_VERSION="$version" \
     setsid "$current" </dev/null >/dev/null 2>&1 &
 launched=$!
 log "candidate-started runtime_pid=$launched session=$launched"

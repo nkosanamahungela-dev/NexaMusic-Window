@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate an HTML/SVG visual contact sheet of all icons integrated into BitChord Desktop."""
+"""Generate an HTML/SVG visual contact sheet of all icons integrated into NexaMusic Desktop."""
 
 from __future__ import annotations
 
@@ -46,8 +46,8 @@ def find_svg_preview(name: str, target: str) -> str:
 
 
 def source_badge(target: str) -> str:
-    if target.startswith("BitChordIcons."):
-        return "BitChordIcons (Tier 2)"
+    if target.startswith("NexaMusicIcons."):
+        return "NexaMusicIcons (Tier 2)"
     if target.startswith("SfStyleIcons."):
         return "SfStyleIcons (Tier 1/3/4)"
     if target.startswith("DesktopPhoneMenuIcons."):
@@ -141,7 +141,7 @@ def main() -> int:
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>BitChord Desktop — Unified Icon System Contact Sheet</title>
+<title>NexaMusic Desktop — Unified Icon System Contact Sheet</title>
 <style>
   body {{ font-family: system-ui, -apple-system, sans-serif; margin: 2rem; background: #0f1115; color: #e6e8ec; }}
   h1, h2 {{ font-weight: 600; }}
@@ -165,7 +165,7 @@ def main() -> int:
 </style>
 </head>
 <body>
-<h1>BitChord Desktop — Unified Icon System Contact Sheet</h1>
+<h1>NexaMusic Desktop — Unified Icon System Contact Sheet</h1>
 <div class="summary">
   <div class="stat"><strong>{len(entries)}</strong>Semantic DesktopIcons Tokens</div>
   <div class="stat"><strong>{len(drawables)}</strong>Integrated Drawable Resources</div>

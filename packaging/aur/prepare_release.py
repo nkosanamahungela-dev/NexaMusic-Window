@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Reuse an already-built release DEB when packaging BitChord for Arch.
+"""Reuse an already-built release DEB when packaging NexaMusic for Arch.
 
 This is for GitHub Actions: source packaging and release preparation use one
-Debian artifact, without rerunning Gradle or fetching a second copy of BitChord.
+Debian artifact, without rerunning Gradle or fetching a second copy of NexaMusic.
 It does not publish to the AUR; the checked-in AUR recipe remains source-based.
 """
 from __future__ import annotations
@@ -34,7 +34,7 @@ def to_arch_pkgver(version: str) -> str:
 
 def prepare(version: str, deb_file: Path) -> tuple[Path, str]:
     arch_pkgver = to_arch_pkgver(version)
-    expected_filename = f"BitChord-{version}-linux-amd64.deb"
+    expected_filename = f"NexaMusic-{version}-linux-amd64.deb"
     if deb_file.name != expected_filename or not deb_file.is_file():
         raise ValueError(f"Expected built Debian artifact named {expected_filename}")
 
@@ -51,8 +51,8 @@ def prepare(version: str, deb_file: Path) -> tuple[Path, str]:
     if arch_pkgver != version:
         content = change_one(
             content,
-            r'(?m)^_deb="BitChord-\$\{pkgver\}-linux-amd64\.deb"$',
-            f'_deb="BitChord-{version}-linux-amd64.deb"',
+            r'(?m)^_deb="NexaMusic-\$\{pkgver\}-linux-amd64\.deb"$',
+            f'_deb="NexaMusic-{version}-linux-amd64.deb"',
         )
         content = change_one(
             content,

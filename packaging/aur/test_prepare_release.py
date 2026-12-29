@@ -16,7 +16,7 @@ class PrepareReleaseTests(unittest.TestCase):
             root = Path(dirname)
             recipe = root / "PKGBUILD"
             recipe.write_text(BASE_RECIPE, encoding="utf-8")
-            file = root / "BitChord-1.8.9-linux-amd64.deb"
+            file = root / "NexaMusic-1.8.9-linux-amd64.deb"
             file.write_bytes(b"test deb bytes with deterministic digest")
             expected_sha = hashlib.sha256(file.read_bytes()).hexdigest()
 
@@ -43,7 +43,7 @@ class PrepareReleaseTests(unittest.TestCase):
             root = Path(dirname)
             recipe = root / "PKGBUILD"
             recipe.write_text(BASE_RECIPE, encoding="utf-8")
-            file = root / "BitChord-1.10.3-Hotfix-linux-amd64.deb"
+            file = root / "NexaMusic-1.10.3-Hotfix-linux-amd64.deb"
             file.write_bytes(b"hotfix deb payload")
             expected_sha = hashlib.sha256(file.read_bytes()).hexdigest()
 
@@ -54,7 +54,7 @@ class PrepareReleaseTests(unittest.TestCase):
             self.assertEqual(root / "bitchord-desktop-revived-bin-1.10.3.hotfix1.deb", cached)
             updated = recipe.read_text(encoding="utf-8")
             self.assertIn("pkgver=1.10.3.hotfix1", updated)
-            self.assertIn('_deb="BitChord-1.10.3-Hotfix-linux-amd64.deb"', updated)
+            self.assertIn('_deb="NexaMusic-1.10.3-Hotfix-linux-amd64.deb"', updated)
             self.assertIn('source=("${_localdeb}::${url}/releases/download/v1.10.3-Hotfix/${_deb}")', updated)
             self.assertIn(f"sha256sums=('{expected_sha}')", updated)
 

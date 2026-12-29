@@ -74,7 +74,7 @@ processing features were disabled to obtain these changes.
 
 ## Instrumentation
 
-Enable `-Dbitchord.playback.diagnostics=true` in the **application/test JVM**.
+Enable `-Dnexamusic.playback.diagnostics=true` in the **application/test JVM**.
 Monotonic trace points record click/engine entry, source resolution, native input
 opening, stream probing, codec initialization, first PCM and first positive sink
 write. Reports include submission proxy latency, queued-output estimate, cache
@@ -94,8 +94,8 @@ Heap metrics are not native/process RSS. The synthetic tests use a collecting si
 Final validation: **639 tests passed** (desktop 535, shared 70, sharedUi 34),
 zero failures/errors/skips, with both opt-in fixture groups enabled. Seven real
 codec/container fixtures decoded and sought successfully. Linux `createDistributable`
-and Windows `windowsPortable -Pbitchord.target=windows` both passed. The latter
-is a Linux cross-build: `bitchord_analysis.dll` is absent, so it is not an Automix-
+and Windows `windowsPortable -Pnexamusic.target=windows` both passed. The latter
+is a Linux cross-build: `nexamusic_analysis.dll` is absent, so it is not an Automix-
 capable Windows release or evidence of actual Windows runtime playback.
 
 | Repeated source open → first PCM (9 warm trials) | Baseline | Optimized |
@@ -119,7 +119,7 @@ Run the deterministic loopback benchmark (40 ms per HTTP range response, real
 FFmpeg, twelve seconds of stereo 44.1 kHz WAV):
 
 ```sh
-BITCHORD_PLAYBACK_BENCHMARK=1 ./gradlew :desktopApp:test --tests '*DesktopPlaybackBenchmarkTest'
+NEXAMUSIC_PLAYBACK_BENCHMARK=1 ./gradlew :desktopApp:test --tests '*DesktopPlaybackBenchmarkTest'
 ```
 
 The benchmark prints open and first-PCM latency and origin request counts for ten
@@ -142,7 +142,7 @@ ffmpeg -v error -y -i /tmp/bitchord-codecs/tone.wav -c:a libmp3lame /tmp/bitchor
 ffmpeg -v error -y -i /tmp/bitchord-codecs/tone.wav -c:a aac /tmp/bitchord-codecs/tone.m4a
 ffmpeg -v error -y -i /tmp/bitchord-codecs/tone.wav -c:a aac -f hls /tmp/bitchord-codecs/tone.m3u8
 ffmpeg -v error -y -i /tmp/bitchord-codecs/tone.wav -c:a aac -f dash /tmp/bitchord-codecs/tone.mpd
-BITCHORD_PLAYBACK_CODEC_FIXTURES=/tmp/bitchord-codecs ./gradlew :desktopApp:test --tests '*DesktopPlaybackCodecMatrixTest'
+NEXAMUSIC_PLAYBACK_CODEC_FIXTURES=/tmp/bitchord-codecs ./gradlew :desktopApp:test --tests '*DesktopPlaybackCodecMatrixTest'
 ```
 
 Without the opt-in environment variables, benchmark/fixture methods return without

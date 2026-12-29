@@ -1,12 +1,12 @@
 # PR #167 — Audio Output Context Menu Visual Specification
 
 **Target branch:** `feat/1.9.3-phase1-compact-audio-output-menu`  
-**PR:** [#167](https://github.com/Bntagaaa/BitChord-Desktop-Revived/pull/167) → `1.9.3-phase-1`  
+**PR:** [#167](https://github.com/nkosanamahungela-dev/NexaMusic-Window/pull/167) → `1.9.3-phase-1`  
 **Task:** Codex must fix both desktop Audio Output entry paths and update this existing PR. Do not merge.
 
 ## Goal
 
-Make Audio Output look and behave like BitChord's existing song context menu/account picker:
+Make Audio Output look and behave like NexaMusic's existing song context menu/account picker:
 
 - compact, dark, rounded context-menu card;
 - real frosted backdrop blur (not just a translucent black background);

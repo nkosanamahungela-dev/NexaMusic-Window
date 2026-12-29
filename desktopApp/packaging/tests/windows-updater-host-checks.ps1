@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 # Run only on a disposable Windows runner. These fixtures exercise the REAL
-# host and workers, with a small native EXE instead of a full BitChord/MSI.
+# host and workers, with a small native EXE instead of a full NexaMusic/MSI.
 # Separate real-MSI integration tests remain required before release.
 $updaters = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../src/main/resources/updater'))
 $hostScript = Join-Path $updaters 'windows-updater-host.ps1'
@@ -9,7 +9,7 @@ foreach ($file in @($hostScript, (Join-Path $updaters 'windows-update.ps1'), (Jo
     [Management.Automation.Language.Parser]::ParseFile($file, [ref]$tokens, [ref]$errors) > $null
     if ($errors.Count) { throw "Parser rejected $file : $($errors | Out-String)" }
 }
-$root = Join-Path $env:RUNNER_TEMP ('BitChord host tests ' + [guid]::NewGuid().ToString('N'))
+$root = Join-Path $env:RUNNER_TEMP ('NexaMusic host tests ' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force -Path $root | Out-Null
 $source = Join-Path $root 'Fixture.cs'
 @'
@@ -25,19 +25,19 @@ class Fixture {
             string[] request = File.ReadAllLines(Path.Combine(directory, "fixture.ini"));
             int code = Int32.Parse(request[2]);
             if ((code == 0 || code == 3010) && request[3] != "unchanged")
-                File.WriteAllText(Path.Combine(request[0], "app", "BitChord.cfg"),
-                    "[JavaOptions]\njava-options=-Dbitchord.version=" + request[1] + "\n");
+                File.WriteAllText(Path.Combine(request[0], "app", "NexaMusic.cfg"),
+                    "[JavaOptions]\njava-options=-Dnexamusic.version=" + request[1] + "\n");
             return code;
         }
         string countFile = Path.Combine(directory, "launch.count");
         int count = File.Exists(countFile) ? Int32.Parse(File.ReadAllText(countFile)) : 0;
         File.WriteAllText(countFile, (count + 1).ToString());
-        string ready = Environment.GetEnvironmentVariable("BITCHORD_UPDATE_READY_FILE");
+        string ready = Environment.GetEnvironmentVariable("NEXAMUSIC_UPDATE_READY_FILE");
         if (!String.IsNullOrEmpty(ready) && !File.Exists(Path.Combine(directory, "no-ack"))) {
             Process self = Process.GetCurrentProcess();
             long started = (long)(self.StartTime.ToUniversalTime() - new DateTime(1970,1,1,0,0,0,DateTimeKind.Utc)).TotalMilliseconds;
-            string text = "token=" + Environment.GetEnvironmentVariable("BITCHORD_UPDATE_TOKEN") +
-                "\nversion=" + Environment.GetEnvironmentVariable("BITCHORD_UPDATE_EXPECTED_VERSION") +
+            string text = "token=" + Environment.GetEnvironmentVariable("NEXAMUSIC_UPDATE_TOKEN") +
+                "\nversion=" + Environment.GetEnvironmentVariable("NEXAMUSIC_UPDATE_EXPECTED_VERSION") +
                 "\nstate=gui-ready\npid=" + self.Id + "\nstart_millis=" + started + "\nlauncher_path=" + exe + "\n";
             File.WriteAllText(ready + ".tmp", text);
             File.Move(ready + ".tmp", ready);
@@ -56,9 +56,9 @@ $powershell = Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0/powersh
 function Quote([string]$value) { return '"' + $value + '"' }
 function Populate([string]$directory, [string]$version, [switch]$Portable) {
     New-Item -ItemType Directory -Force -Path (Join-Path $directory 'app') | Out-Null
-    Copy-Item -LiteralPath $fixture -Destination (Join-Path $directory 'BitChord.exe')
-    [IO.File]::WriteAllText((Join-Path $directory 'app/BitChord.cfg'), "[JavaOptions]`njava-options=-Dbitchord.version=$version`n")
-    if ($Portable) { [IO.File]::WriteAllText((Join-Path $directory '.bitchord-portable'), '') }
+    Copy-Item -LiteralPath $fixture -Destination (Join-Path $directory 'NexaMusic.exe')
+    [IO.File]::WriteAllText((Join-Path $directory 'app/NexaMusic.cfg'), "[JavaOptions]`njava-options=-Dnexamusic.version=$version`n")
+    if ($Portable) { [IO.File]::WriteAllText((Join-Path $directory '.nexamusic-portable'), '') }
 }
 function Check-Case([string]$name, [string]$mode, [int]$expectedCode, [string]$expectedStatus,
     [int]$installerExit = 0, [switch]$Unchanged, [switch]$NoAck, [switch]$BadHash, [switch]$HoldParent) {
@@ -80,7 +80,7 @@ function Check-Case([string]$name, [string]$mode, [int]$expectedCode, [string]$e
     $target = '1.9.1'
     if ($mode -eq 'portable') {
         $bundle = Join-Path $case 'archive'
-        $newApp = Join-Path $bundle 'nested/build/BitChord'
+        $newApp = Join-Path $bundle 'nested/build/NexaMusic'
         Populate $newApp $target -Portable
         if ($NoAck) { [IO.File]::WriteAllText((Join-Path $newApp 'no-ack'), '') }
         $package = Join-Path $payload 'verified-portable.zip'
@@ -99,7 +99,7 @@ function Check-Case([string]$name, [string]$mode, [int]$expectedCode, [string]$e
     if ($BadHash) { $hash = '0' * 64 }
     $request = Join-Path $op 'request.json'
     @{
-        schema = 1; mode = $mode; application = (Join-Path $app 'BitChord.exe'); version = $target
+        schema = 1; mode = $mode; application = (Join-Path $app 'NexaMusic.exe'); version = $target
         expected = $hash; token = [guid]::NewGuid().ToString('N')
         workerSha256 = (Get-FileHash (Join-Path $payload 'worker.ps1') -Algorithm SHA256).Hash.ToLowerInvariant()
         parentPid = $parent.Id; parentStartMillis = ([DateTimeOffset]$parent.StartTime.ToUniversalTime()).ToUnixTimeMilliseconds()
@@ -167,7 +167,7 @@ function Check-Case([string]$name, [string]$mode, [int]$expectedCode, [string]$e
         foreach ($p in @($parent, $launcher, $process)) {
             if ($p -and -not $p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
         }
-        Get-Process -Name 'BitChord' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq (Join-Path $app 'BitChord.exe') } | Stop-Process -Force -ErrorAction SilentlyContinue
+        Get-Process -Name 'NexaMusic' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq (Join-Path $app 'NexaMusic.exe') } | Stop-Process -Force -ErrorAction SilentlyContinue
     }
 }
 try {

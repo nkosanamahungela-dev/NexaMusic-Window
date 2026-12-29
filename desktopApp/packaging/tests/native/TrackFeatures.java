@@ -1,4 +1,4 @@
-package com.music.bitchord.playback.smart;
+package com.nexamusic.music.playback.smart;
 
 import java.nio.file.Path;
 import java.util.regex.Pattern;
